@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فروشگاه تخصصی تجهیزات F&G پالایشگاه گازی | پیش‌نمایش تعاملی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2742;
+      --border: #263554;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-hover: #38bdf8;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; color: #f8fafc; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn:hover { border-color: var(--primary); color: #fff; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #0b1120;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .badge-count {
+      background: var(--accent);
+      color: #0b1120;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px 60px;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat-card .label { font-size: 12px; color: var(--muted); }
+    .stat-card .value { font-size: 22px; font-weight: 800; color: #f8fafc; margin-top: 2px; }
+    .filters-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 2fr repeat(4, 1fr) auto;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 1024px) {
+      .filters-panel { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .filters-panel { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--primary); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .card-img-wrap {
+      background: #ffffff;
+      border-radius: 10px;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      padding: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .card-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .card-img-wrap img {
+      transform: scale(1.05);
+    }
+    .card-img-placeholder {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 10px;
+      height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      border: 1px dashed var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 12px;
+    }
+    .modal-img-wrap {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      max-height: 240px;
+      border: 1px solid var(--border);
+    }
+    .modal-img-wrap img {
+      max-height: 210px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .sku {
+      font-family: monospace;
+      font-size: 11px;
+      color: var(--primary);
+      background: rgba(14, 165, 233, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      direction: ltr;
+      display: inline-block;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 8px 0 10px;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .tag-zone { border-color: rgba(245, 158, 11, 0.4); color: #fbbf24; }
+    .tag-sil { border-color: rgba(16, 185, 129, 0.4); color: #34d399; }
+    .card h3 { font-size: 15px; font-weight: 700; color: #f8fafc; margin-bottom: 4px; }
+    .card .en-title { font-size: 12px; color: var(--muted); direction: ltr; text-align: right; margin-bottom: 6px; }
+    .card .brand-row { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; }
+    .card .desc { font-size: 12.5px; color: #cbd5e1; margin-bottom: 12px; }
+    .price-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .price-box .p-label { font-size: 11px; color: var(--muted); }
+    .price-box .p-val { font-size: 15px; font-weight: 800; color: var(--success); direction: ltr; }
+    .price-box .p-inquiry { font-size: 13px; font-weight: 600; color: var(--accent); }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px 24px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      gap: 12px;
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .spec-table th, .spec-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+      vertical-align: top;
+    }
+    .spec-table th { width: 32%; color: var(--muted); font-weight: 500; }
+    .rfq-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .rfq-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--success);
+      color: #022c22;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      display: none;
+      z-index: 80;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">F&amp;G</div>
+        <div>
+          <h1>کاتالوگ تخصصی و فروشگاه B2B تجهیزات F&amp;G پالایشگاه گازی</h1>
+          <p>نسخه مدرن ویژه گاز ترش (Sour Gas) | بدون تجهیزات بلوتوثی | ساختار دیتاشیت ISA-20</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn" id="openCompareBtn">مقایسه فنی (<span id="compareCount">0</span>)</button>
+        <button class="btn btn-primary" id="openRfqBtn">سبد استعلام قیمت (RFQ) <span class="badge-count" id="rfqCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div class="label">کل تجهیزات فعال</div>
+        <div class="value" id="statTotal">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">اقلام دارای قیمت مرجع</div>
+        <div class="value" id="statPriced">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">نتایج فیلترشده فعلی</div>
+        <div class="value" id="statFiltered">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">تاییدیه منطقه خطر</div>
+        <div class="value" style="font-size:17px;color:#fbbf24;">ATEX / IECEx</div>
+      </div>
+    </section>
+
+    <section class="filters-panel">
+      <div class="field">
+        <label>جستجو (نام فارسی/انگلیسی، برند، مدل یا SKU)</label>
+        <input type="text" id="searchInput" placeholder="مثلاً: H2S, 975MR, Optima, Dräger..." />
+      </div>
+      <div class="field">
+        <label>دسته‌بندی</label>
+        <select id="catFilter"><option value="">همه دسته‌ها</option></select>
+      </div>
+      <div class="field">
+        <label>منطقه خطر (Zone)</label>
+        <select id="zoneFilter"><option value="">همه مناطق</option></select>
+      </div>
+      <div class="field">
+        <label>نوع گاز / خطر</label>
+        <select id="hazardFilter"><option value="">همه موارد</option></select>
+      </div>
+      <div class="field">
+        <label>سطح ایمنی (SIL)</label>
+        <select id="silFilter"><option value="">همه سطوح</option></select>
+      </div>
+      <button class="btn" id="resetFiltersBtn">پاک کردن فیلترها</button>
+    </section>
+
+    <section class="grid" id="productGrid"></section>
+  </main>
+
+  <!-- Spec Modal -->
+  <div class="modal-backdrop" id="specModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="sku" id="mSku"></span>
+          <h2 id="mTitle" style="font-size:18px;margin-top:6px;"></h2>
+          <p id="mSubtitle" style="font-size:12.5px;color:var(--muted);"></p>
+        </div>
+        <button class="close-btn" onclick="closeModal('specModal')">&times;</button>
+      </div>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-backdrop" id="compareModal">
+    <div class="modal" style="max-width:1100px;">
+      <div class="modal-header">
+        <h2>مقایسه فنی تجهیزات انتخاب‌شده</h2>
+        <button class="close-btn" onclick="closeModal('compareModal')">&times;</button>
+      </div>
+      <div id="compareBody"></div>
+    </div>
+  </div>
+
+  <!-- RFQ Modal -->
+  <div class="modal-backdrop" id="rfqModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>سبد درخواست پیش‌فاکتور (RFQ)</h2>
+        <button class="close-btn" onclick="closeModal('rfqModal')">&times;</button>
+      </div>
+      <div id="rfqBody"></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button class="btn" id="exportRfqBtn">خروجی JSON استعلام</button>
+        <button class="btn btn-primary" id="submitRfqBtn">ثبت درخواست استعلام قیمت</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [{"SKU_Code": "FG-GD-CAT-001", "URL_Slug": "honeywell-searchpoint-optima-plus-point-ir", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Flammable (Point Catalytic)", "Product_Name_EN": "Point Infrared Hydrocarbon Gas Detector (Searchpoint Optima Plus)", "Product_Name_FA": "دتکتور گاز هیدروکربنی نقطه‌ای مادون قرمز (Searchpoint Optima Plus)", "Brand_Example": "Honeywell Analytics", "Brand_Origin_Country": "UK / USA", "Model_Series": "Searchpoint Optima Plus (Point IR)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "LEL", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Infrared Absorption (Point IR)", "Target_Gas_or_Hazard": "CH4, Propane, Butane, Hydrocarbon Vapors (LEL)", "Measuring_Range_or_FOV": "0-100% LEL", "Max_Detection_Distance_m": "Point (Local)", "Response_Time_T90_or_Alarm": "T90 < 4 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal (16-32 VDC)", "Output_Signal_Protocol": "4-20 mA + HART / Modbus RTU / Relays", "Local_Display": "Backlit Tri-color LCD + LEDs", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "Epoxy-Coated Al / SS 316L", "Sensor_Window_or_Filter": "Heated Optical Window / Dynamic Heating Control", "Ambient_Temp_Range_C": "-40 to +65 C", "Operating_Humidity_RH": "10-95% RH (non-condensing)", "Mounting_Type": "Wall / Pipe Mount", "Refinery_Unit_Applications": "Sweetening, Dehydration, Utility, Pump Station", "Applicable_Standards": "IEC 60079-29-1, EN 60079, IEC 61508/61511, IPS", "Calibration_or_SelfTest": "Remote functional gas test / HART", "Key_Accessories": "Deluge Sunshade, Weather Protection, Remote Gassing Cell", "Advantages": "Failsafe; immune to H2S/silicone poisoning; over 100 gas calibrations; no moving parts; fast T90", "Limitations_and_Risks": "Cannot detect Hydrogen (H2)", "Vendor_Order_Code": "2108N4110N (verify exact thread/housing)", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-8", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "3-5 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-IRP-002", "Image_Filename_Placeholder": "searchpoint-optima-plus.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور گاز هیدروکربنی نقطه‌ای مادون قرمز (IR) برند Honeywell مدل Searchpoint Optima Plus جایگزین مدرن سری قدیمی XCD، مقاوم در برابر مسمومیت H2S.", "Meta_Title_FA": "خرید دتکتور گاز Honeywell Searchpoint Optima Plus | جایگزین XCD", "Meta_Description_FA": "مشخصات فنی، دیتاشیت و قیمت دتکتور گاز هیدروکربنی نقطه‌ای IR مدل Searchpoint Optima Plus مخصوص پالایشگاه گازی با تاییدیه SIL 2.", "SEO_Keywords": "Searchpoint Optima Plus, Honeywell IR gas detector, 2108N4110N, دتکتور گاز مادون قرمز هانیول", "Parent_Master_SKU": "FG-GD-CAT-001", "Variant_Ordering_Options": "Housing: Epoxy-Al / SS316L | Entry: M20x1.5 / 3/4\" NPT | Range: 0-100% LEL | Output: 4-20mA+HART / Modbus", "Compatible_Controllers_Protocols": "Honeywell Touchpoint/Safety Manager, Yokogawa ProSafe-RS, Siemens S7-F (4-20mA / HART / Modbus RTU)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Cable Gland), Sunshade/Splash Guard", "Optional_Accessories_SKU": "FG-CAL-022 (CH4 Cal Gas), Calibration Cap, Duct Mount Kit", "Typical_Alarm_Setpoints": "Low: 20% LEL (Alarm) | High: 40% LEL (ESD/Trip)", "Cross_Reference_Equivalents": "Dräger Polytron 8700 IR (PIR 7000) | Emerson Rosemount 925FGD | MSA General Monitors S5000 (XIR Plus)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, MTC 3.1, IOM Manual, Calibration Cert", "Spare_Parts_Recommended_2Yr": "1x Polyester Mesh Dust Barrier, 1x Weather Protection Housing, 1x O-Ring Seal Kit", "Scraped_Min_Price_USD": "1992.00", "Scraped_Source_URL": "IndustrialZone (Part: 2108N5200H)", "Estimated_Shipping_Cost_USD": "65.00", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "2379.04", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "3568.56", "Price_Status": "Auto-Priced (Verified Ref)", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-IRP-002", "URL_Slug": "drager-polytron-8700-ir-detector", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Flammable (Point IR)", "Product_Name_EN": "Point Infrared (IR) Hydrocarbon Gas Detector", "Product_Name_FA": "دتکتور گاز هیدروکربنی نقطه‌ای مادون قرمز (IR)", "Brand_Example": "Dräger", "Brand_Origin_Country": "Germany", "Model_Series": "Polytron 8700 IR (PIR 7000 Sensor)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "LEL", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Infrared Absorption (NDIR)", "Target_Gas_or_Hazard": "CH4, Propane, Hydrocarbon Vapors", "Measuring_Range_or_FOV": "0-100% LEL", "Max_Detection_Distance_m": "Point (Local)", "Response_Time_T90_or_Alarm": "T90 < 15 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d / Ex e", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal (12-30 VDC)", "Output_Signal_Protocol": "4-20 mA + HART / Fieldbus / Relays", "Local_Display": "Backlit LCD + Status LEDs", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L / Epoxy-Coated Al", "Sensor_Window_or_Filter": "Heated Sapphire Optical Window", "Ambient_Temp_Range_C": "-40 to +65 C", "Operating_Humidity_RH": "0-95% RH (non-condensing)", "Mounting_Type": "Pipe / Wall Mount", "Refinery_Unit_Applications": "Sweetening, NGL Recovery, Storage Tanks, Compressor Shelter", "Applicable_Standards": "IEC 60079-29-1, IEC 61508, API RP 554", "Calibration_or_SelfTest": "Automatic optical self-test + magnetic wand", "Key_Accessories": "Splash Guard, Weather Protection, Calibration Adapter", "Advantages": "Immune to H2S poisoning; 100-gas library; drift-free PIR 7000 optics; HART/Modbus/Fieldbus", "Limitations_and_Risks": "Cannot detect Hydrogen (H2); higher cost than catalytic", "Vendor_Order_Code": "8344601 (Al/SS options - verify)", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "6-10", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "5-10 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-CAT-001", "Image_Filename_Placeholder": "drager-polytron-8700.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور گاز نقطه‌ای IR مقاوم در برابر مسمومیت سنسور و بدون نیاز به اکسیژن، ایده‌آل برای محیط‌های پالایشگاهی.", "Meta_Title_FA": "دتکتور گاز نقطه‌ای IR دراگر مدل Polytron 8700 | استعلام قیمت و دیتاشیت", "Meta_Description_FA": "بررسی فنی و خرید دتکتور گاز هیدروکربنی مادون قرمز Dräger Polytron 8700 IR با تاییدیه SIL 2 و IP66/67 مخصوص پالایشگاه گازی.", "SEO_Keywords": "IR gas detector, Polytron 8700, point infrared detector, دتکتور گاز مادون قرمز", "Parent_Master_SKU": "FG-GD-IRP-002", "Variant_Ordering_Options": "Housing: Al / SS316L | Entry: M20 / 3/4\" NPT | Gas: CH4 / C3H8 | Protocol: 4-20mA+HART / Fieldbus", "Compatible_Controllers_Protocols": "Dräger REGARD 7000, Honeywell Safety Manager, Yokogawa ProSafe-RS, Emerson DeltaV SIS (4-20mA / HART)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Cable Gland), Splash/Weather Guard", "Optional_Accessories_SKU": "FG-CAL-022 (CH4 Cal Gas), Calibration Adapter, Pipe Mount Bracket", "Typical_Alarm_Setpoints": "Low: 20% LEL | High: 40% LEL", "Cross_Reference_Equivalents": "Honeywell Searchpoint Optima Plus | MSA Ultima X5000 IR | Emerson Rosemount 925", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, MTC 3.1, IOM Manual, Factory Test Report", "Spare_Parts_Recommended_2Yr": "1x Heated Sapphire Window Kit, 1x Weather/Splash Guard, 1x O-Ring Kit", "Scraped_Min_Price_USD": "3641.84", "Scraped_Source_URL": "WiAutomation US (Part: 8344601)", "Estimated_Shipping_Cost_USD": "92.00", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "4318.85", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "6478.28", "Price_Status": "Auto-Priced (Verified Ref)", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-OPIR-003", "URL_Slug": "honeywell-searchline-excel-open-path-ir", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Flammable (Open-Path IR)", "Product_Name_EN": "Open-Path Infrared (OPIR) Gas Detector", "Product_Name_FA": "دتکتور گاز مادون قرمز مسیر باز (Open-Path IR)", "Brand_Example": "Honeywell Analytics", "Brand_Origin_Country": "UK / USA", "Model_Series": "Searchline Excel Plus / Edge (New Gen)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "LEL", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Open-Path Infrared (Line-of-Sight)", "Target_Gas_or_Hazard": "Hydrocarbon Gases (CH4, C2H6, C3H8)", "Measuring_Range_or_FOV": "0-5 LEL.m", "Max_Detection_Distance_m": "Plus: 2-120 m | Edge: 60-330 m", "Response_Time_T90_or_Alarm": "T90 < 3-5 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal (18-32 VDC)", "Output_Signal_Protocol": "4-20 mA + HART / Modbus / Relays", "Local_Display": "Status LEDs (Optional local display)", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L", "Sensor_Window_or_Filter": "Heated Sapphire Window", "Ambient_Temp_Range_C": "-40 to +65 C", "Operating_Humidity_RH": "up to 99% RH", "Mounting_Type": "Stanchion / Pipe / Pole Mount", "Refinery_Unit_Applications": "Perimeter Monitoring, Tank Farm, Flare Area, Pipeline Corridors", "Applicable_Standards": "IEC 60079-29-4, IEC 61508, API RP 554", "Calibration_or_SelfTest": "Telescope alignment kit + optical check film", "Key_Accessories": "Telescope, Sunshade, Pan/Tilt Mount, Air Purge", "Advantages": "HALO LED status ring; non-intrusive magnetic wand & HART setup (No Bluetooth); no field calibration; sees through thick fog", "Limitations_and_Risks": "Obscuration by heavy fog/dust/snow; alignment critical", "Vendor_Order_Code": "SLXL-PSNGRX (Plus) / SLXL-ESNGRX (Edge)", "Availability_Status": "On Order", "Typical_Lead_Time_Weeks": "8-14", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-IRP-002", "Image_Filename_Placeholder": "searchline-excel-opir.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور گاز مسیر باز IR مناسب پایش خطوط پیرامونی، مزارع مخازن و مناطق مشعل با برد طولانی.", "Meta_Title_FA": "دتکتور گاز مسیر باز IR هانیول Searchline Excel | فروش تجهیزات F&G", "Meta_Description_FA": "مشخصات فنی، نحوه نصب و قیمت دتکتور گاز مسیر باز Open-Path IR مدل Searchline Excel با برد تا 120 متر.", "SEO_Keywords": "open path gas detector, Searchline Excel, OPIR detector, دتکتور گاز مسیر باز", "Parent_Master_SKU": "FG-GD-OPIR-003", "Variant_Ordering_Options": "Path Length: 5-40m (Short) / 40-120m (Med) / 120-200m (Long) | Entry: M20 / NPT | Heated Optics: Yes", "Compatible_Controllers_Protocols": "Honeywell Safety Manager, Yokogawa ProSafe-RS, Triconex (4-20mA / HART / Modbus)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Stanchion/Pole Mount Kit, Telescope Alignment Kit", "Optional_Accessories_SKU": "Sunshade, Air Purge Kit, Optical Test Film", "Typical_Alarm_Setpoints": "Low: 1.0 LEL.m | High: 2.0 LEL.m (Project Specific)", "Cross_Reference_Equivalents": "Dräger Polytron Pulsar 7000 | MSA Senscient ELDS (HC) | Det-Tronics OPECL", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, Alignment Procedure, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Optical Check Film Set, 1x Sunshade/Rain Shield, 1x Gasket & O-Ring Kit", "Scraped_Min_Price_USD": "9594.00", "Scraped_Source_URL": "JJS Tech (Part: SLXL-PSNGRX)", "Estimated_Shipping_Cost_USD": "150.00", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "11272.22", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "16908.33", "Price_Status": "Auto-Priced (Verified Ref)", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-OPUV-004", "URL_Slug": "honeywell-searchline-excel-uv-h2s", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Toxic (Open-Path UV)", "Product_Name_EN": "Open-Path UV Toxic Gas Detector (H2S / NH3)", "Product_Name_FA": "دتکتور گاز سمی مسیر باز UV (مخصوص H2S و NH3)", "Brand_Example": "Senscient / MSA", "Brand_Origin_Country": "UK / USA", "Model_Series": "ELDS (Enhanced Laser Diode Spectroscopy)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "H2S", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Open-Path Laser / UV Spectroscopy", "Target_Gas_or_Hazard": "Hydrogen Sulfide (H2S), Ammonia (NH3)", "Measuring_Range_or_FOV": "0-500 ppm.m (typical)", "Max_Detection_Distance_m": "5 to 60 m", "Response_Time_T90_or_Alarm": "T90 < 5 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / Modbus", "Local_Display": "Status LEDs", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L", "Sensor_Window_or_Filter": "Heated Optical Window", "Ambient_Temp_Range_C": "-40 to +65 C", "Operating_Humidity_RH": "up to 99% RH", "Mounting_Type": "Stanchion / Pole Mount", "Refinery_Unit_Applications": "Sulfur Recovery (SRU), Acid Gas Lines, Fence-Line Monitoring", "Applicable_Standards": "IEC 60079, IEC 61508, API RP 554", "Calibration_or_SelfTest": "Internal Harmonic Fingerprint (SimuGas)", "Key_Accessories": "Alignment Telescope, Sunshade, Mounting Brackets", "Advantages": "Virtually zero false alarms; no sensor poisoning; wide coverage", "Limitations_and_Risks": "High CAPEX; specialized alignment required", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "On Order", "Typical_Lead_Time_Weeks": "10-16", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-TOX-005", "Image_Filename_Placeholder": "open-path-uv-h2s.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور گاز سمی مسیر باز بر پایه لیزر/UV مناسب پایش پیرامونی نشت H2S در واحدهای گوگردزدایی و شیرین‌سازی.", "Meta_Title_FA": "دتکتور گاز سمی مسیر باز UV و لیزری H2S | تجهیزات پالایشگاهی", "Meta_Description_FA": "آشنایی با دتکتور مسیر باز تشخیص H2S و آمونیاک مناسب خطوط پیرامونی پالایشگاه گاز با گواهی ATEX و SIL 2.", "SEO_Keywords": "open path H2S detector, ELDS, UV gas detector, دتکتور H2S مسیر باز", "Parent_Master_SKU": "FG-GD-OPUV-004", "Variant_Ordering_Options": "Target Gas: H2S / NH3 | Path Length: 5-60m | Entry: M20 / 3/4\" NPT | Interface: 4-20mA+HART / Modbus", "Compatible_Controllers_Protocols": "Honeywell Safety Manager, Triconex, Yokogawa ProSafe-RS (4-20mA / HART / Modbus)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Alignment Bracket, Telescope Kit", "Optional_Accessories_SKU": "Sunshade, SimuGas Verification Module", "Typical_Alarm_Setpoints": "Low: 25 ppm.m | High: 50 ppm.m (H2S)", "Cross_Reference_Equivalents": "Honeywell Searchline Excel UV (if applicable) | Point H2S Array (FG-GD-TOX-005)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, Optical Alignment Guide, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Optical Window Cleaning Kit, 1x Sunshade, 1x Mounting Hardware Kit", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-TOX-005", "URL_Slug": "msa-ultima-x5000-h2s-detector", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Toxic (H2S Electrochemical)", "Product_Name_EN": "Electrochemical H2S Toxic Gas Detector", "Product_Name_FA": "دتکتور گاز سمی H2S الکتروشیمیایی", "Brand_Example": "MSA Safety", "Brand_Origin_Country": "USA", "Model_Series": "ULTIMA X5000 / S5000 (TruCal & SafeSwap)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "H2S", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Electrochemical Cell", "Target_Gas_or_Hazard": "Hydrogen Sulfide (H2S)", "Measuring_Range_or_FOV": "0-100 ppm", "Max_Detection_Distance_m": "Point (Local)", "Response_Time_T90_or_Alarm": "T90 < 30 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d / Ex ia", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / Modbus RTU / Relays", "Local_Display": "OLED Display + Status LEDs", "Cable_Entry": "2 x 3/4\" NPT(F) or M20x1.5", "Enclosure_Material": "SS 316L / Epoxy Al", "Sensor_Window_or_Filter": "Hydrophobic Membrane / Sintered Filter", "Ambient_Temp_Range_C": "-40 to +60 C", "Operating_Humidity_RH": "15-95% RH", "Mounting_Type": "Wall / Pipe Mount", "Refinery_Unit_Applications": "Gas Sweetening (Amine), Sulfur Recovery (SRU), Acid Gas Flare", "Applicable_Standards": "IEC 60079, IEC 61508, ISA-TR84", "Calibration_or_SelfTest": "Auto-calibration / Span gas check", "Key_Accessories": "Flow Cap, Splash Guard, Remote Sensor Kit", "Advantages": "Dual-sensor transmitter; TruCal extended calibration; SafeSwap hot-swap; local keypad & HART setup (No Bluetooth)", "Limitations_and_Risks": "Limited sensor lifespan (2-3 yrs)", "Vendor_Order_Code": "A-X5000-0-F-000-60-00-0", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-8", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "2-3 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-TOX-006", "Image_Filename_Placeholder": "msa-ultima-x5000-h2s.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور سمی H2S ضدانفجار با سنسور الکتروشیمیایی دقیق و نمایشگر OLED مناسب واحدهای شیرین‌سازی و SRU.", "Meta_Title_FA": "دتکتور گاز سمی H2S مدل MSA Ultima X5000 | مشخصات و قیمت", "Meta_Description_FA": "خرید دتکتور گاز سمی سولفید هیدروژن (H2S) با نمایشگر OLED و تاییدیه SIL 2 مناسب پالایشگاه‌های گازی.", "SEO_Keywords": "H2S gas detector, Ultima X5000, toxic gas detector, دتکتور گاز سمی H2S", "Parent_Master_SKU": "FG-GD-TOX-005", "Variant_Ordering_Options": "Range: 0-50 / 0-100 / 0-500 ppm | Housing: Al / SS316L | Entry: 3/4\" NPT / M20 | Cell: XCell H2S", "Compatible_Controllers_Protocols": "MSA, Honeywell, Yokogawa, Emerson DeltaV SIS (4-20mA / HART / Modbus RTU)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Flow/Splash Guard", "Optional_Accessories_SKU": "FG-CAL-022 (H2S 25ppm Cal Gas), Remote Sensor Kit, Sunshade", "Typical_Alarm_Setpoints": "Low: 10 ppm (TWA/Warning) | High: 20 ppm (Evacuate/Trip)", "Cross_Reference_Equivalents": "Honeywell XNX Universal (H2S) | Dräger Polytron 8100 EC (H2S) | Crowcon XgardIQ (H2S)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, Calibration Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x H2S Electrochemical Sensor Cell, 1x Hydrophobic Filter Membrane, 1x O-Ring Kit", "Scraped_Min_Price_USD": "3522.60", "Scraped_Source_URL": "WiAutomation US (Part: A-X5000-0-F-000-60-00-0)", "Estimated_Shipping_Cost_USD": "79.00", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "4166.06", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "6249.09", "Price_Status": "Auto-Priced (Verified Ref)", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-TOX-006", "URL_Slug": "crowcon-xgardiq-co-detector", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Toxic (CO Electrochemical)", "Product_Name_EN": "Electrochemical CO Toxic Gas Detector", "Product_Name_FA": "دتکتور گاز سمی مونوکسید کربن (CO)", "Brand_Example": "Crowcon", "Brand_Origin_Country": "UK", "Model_Series": "XgardIQ (CO)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "CO", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Electrochemical Cell", "Target_Gas_or_Hazard": "Carbon Monoxide (CO)", "Measuring_Range_or_FOV": "0-500 ppm", "Max_Detection_Distance_m": "Point (Local)", "Response_Time_T90_or_Alarm": "T90 < 30 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / RS485 Modbus / Relays", "Local_Display": "OLED Display + Status LEDs", "Cable_Entry": "2 x M20x1.5", "Enclosure_Material": "SS 316L", "Sensor_Window_or_Filter": "Sintered SS Filter", "Ambient_Temp_Range_C": "-40 to +55 C", "Operating_Humidity_RH": "15-90% RH", "Mounting_Type": "Wall / Pipe Mount", "Refinery_Unit_Applications": "Boiler House, Turbine Enclosure, Reformer, Utility", "Applicable_Standards": "EN 50545, IEC 60079, IEC 61508", "Calibration_or_SelfTest": "Hot-swappable smart sensor module", "Key_Accessories": "Calibration Cap, Weather Guard", "Advantages": "Accurate low-ppm reading; easy sensor swap", "Limitations_and_Risks": "Cross-sensitivity to H2 in some cells", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-8", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "2-3 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-TOX-005", "Image_Filename_Placeholder": "crowcon-xgardiq-co.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور گاز سمی CO با قابلیت تعویض سریع ماژول سنسور، مناسب موتورخانه‌ها، بویلرها و محفظه‌های توربین.", "Meta_Title_FA": "دتکتور گاز سمی مونوکسید کربن CO مدل Crowcon XgardIQ", "Meta_Description_FA": "استعلام قیمت و کاتالوگ دتکتور گاز CO ضدانفجار با سنسور ماژولار و پروتکل HART و Modbus.", "SEO_Keywords": "CO detector, XgardIQ, carbon monoxide detector, دتکتور مونوکسید کربن", "Parent_Master_SKU": "FG-GD-TOX-006", "Variant_Ordering_Options": "Range: 0-100 / 0-500 / 0-1000 ppm | Housing: SS316L | Entry: M20x1.5 | Output: 4-20mA+HART / RS485", "Compatible_Controllers_Protocols": "Crowcon Gasmaster/Vortex, Honeywell, Yokogawa, Siemens (4-20mA / HART / Modbus)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Weather Guard", "Optional_Accessories_SKU": "FG-CAL-022 (CO Cal Gas), Calibration Cap", "Typical_Alarm_Setpoints": "Low: 30 ppm | High: 100 ppm", "Cross_Reference_Equivalents": "Dräger Polytron 8100 EC (CO) | MSA Ultima X5000 (CO) | Honeywell XNX Universal (CO)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, Calibration Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x CO Smart Sensor Module, 1x Sintered SS Filter", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-TOX-007", "URL_Slug": "drager-polytron-8100-so2-detector", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Toxic (SO2 Electrochemical)", "Product_Name_EN": "Electrochemical SO2 Toxic Gas Detector", "Product_Name_FA": "دتکتور گاز سمی دی‌اکسید گوگرد (SO2)", "Brand_Example": "Dräger", "Brand_Origin_Country": "Germany", "Model_Series": "Polytron 8100 EC (SO2)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "SO2", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Electrochemical Cell", "Target_Gas_or_Hazard": "Sulfur Dioxide (SO2)", "Measuring_Range_or_FOV": "0-20 ppm (or 0-50 ppm)", "Max_Detection_Distance_m": "Point (Local)", "Response_Time_T90_or_Alarm": "T90 < 30 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d / Ex e", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / Relays", "Local_Display": "Backlit Graphic Display + LEDs", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L / Powder-Coated Al", "Sensor_Window_or_Filter": "PTFE Hydrophobic Membrane", "Ambient_Temp_Range_C": "-40 to +55 C", "Operating_Humidity_RH": "10-95% RH", "Mounting_Type": "Wall / Pipe Mount", "Refinery_Unit_Applications": "Sulfur Recovery Unit (SRU), Tail Gas Treatment (TGTU), Flare", "Applicable_Standards": "IEC 60079, IEC 61508, IPS", "Calibration_or_SelfTest": "Magnetic wand + Bump test", "Key_Accessories": "Splash Guard, Calibration Adapter, Duct Mount", "Advantages": "High accuracy at low toxic thresholds", "Limitations_and_Risks": "Corrosive gas degrades filters over time", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "On Order", "Typical_Lead_Time_Weeks": "6-10", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "2-3 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-TOX-005", "Image_Filename_Placeholder": "drager-polytron-8100-so2.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور گاز سمی SO2 مخصوص واحدهای بازیافت گوگرد و تصفیه گاز دودکش در پالایشگاه گازی.", "Meta_Title_FA": "دتکتور گاز سمی SO2 دراگر Polytron 8100 EC", "Meta_Description_FA": "مشخصات فنی و فروش دتکتور دی‌اکسید گوگرد (SO2) ضدانفجار مناسب واحدهای SRU پالایشگاه گاز.", "SEO_Keywords": "SO2 detector, Polytron 8100, sulfur dioxide detector, دتکتور SO2", "Parent_Master_SKU": "FG-GD-TOX-007", "Variant_Ordering_Options": "Range: 0-20 / 0-50 ppm | Housing: Al / SS316L | Entry: M20 / 3/4\" NPT | Relay Module: Optional", "Compatible_Controllers_Protocols": "Dräger REGARD 7000, Honeywell Safety Manager, Yokogawa ProSafe-RS (4-20mA / HART)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Splash Guard", "Optional_Accessories_SKU": "FG-CAL-022 (SO2 Cal Gas), Duct Mount Kit, Calibration Adapter", "Typical_Alarm_Setpoints": "Low: 2 ppm | High: 5 ppm", "Cross_Reference_Equivalents": "Honeywell XNX Universal (SO2) | MSA Ultima X5000 (SO2) | Crowcon XgardIQ (SO2)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, Calibration Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x SO2 Electrochemical Sensor, 1x PTFE Hydrophobic Membrane", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-O2-008", "URL_Slug": "honeywell-xnx-universal-o2-detector", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Oxygen Depletion (O2)", "Product_Name_EN": "Oxygen Deficiency / Enrichment Gas Detector", "Product_Name_FA": "دتکتور کمبود یا غلظت اکسیژن (O2)", "Brand_Example": "Honeywell Analytics", "Brand_Origin_Country": "UK / USA", "Model_Series": "XNX Universal Transmitter (EC O2 Cell)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "O2", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Electrochemical Cell", "Target_Gas_or_Hazard": "Oxygen (O2)", "Measuring_Range_or_FOV": "0-25% Vol", "Max_Detection_Distance_m": "Point (Local)", "Response_Time_T90_or_Alarm": "T90 < 15-30 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / Modbus / Relays", "Local_Display": "Backlit Tri-color LCD", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L / Epoxy Al", "Sensor_Window_or_Filter": "Sintered SS Filter", "Ambient_Temp_Range_C": "-40 to +55 C", "Operating_Humidity_RH": "10-95% RH", "Mounting_Type": "Wall / Pipe Mount", "Refinery_Unit_Applications": "Analyzer Shelters, Confined Spaces, Nitrogen Blanketing Areas", "Applicable_Standards": "IEC 60079, EN 50104, IEC 61508", "Calibration_or_SelfTest": "Fresh air zero + Span gas", "Key_Accessories": "Sunshade, Flow Cap, Remote Sensor Kit", "Advantages": "Modular universal platform; supports EC/IR/Catalytic; HART & Modbus; low inventory cost", "Limitations_and_Risks": "Lead-free sensors preferred for longer life", "Vendor_Order_Code": "XNX-AMAE-NNNNN + O2 EC Cell (verify exact config)", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-8", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "2-5 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-TOX-005", "Image_Filename_Placeholder": "honeywell-xnx-o2.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "ترانسمیتر یونیورسال Honeywell XNX مخصوص پایش اکسیژن (O2) با پلتفرم ماژولار و پشتیبانی از HART و Modbus.", "Meta_Title_FA": "دتکتور اکسیژن O2 ضدانفجار Honeywell XNX Universal | جایگزین XCD", "Meta_Description_FA": "پایش سطح اکسیژن (0-25% Vol) با ترانسمیتر ماژولار Honeywell XNX در شلتر آنالایزرها و فضاهای بسته پالایشگاهی.", "SEO_Keywords": "oxygen detector, O2 gas detector, confined space safety, دتکتور اکسیژن", "Parent_Master_SKU": "FG-GD-O2-008", "Variant_Ordering_Options": "Range: 0-25% Vol | Housing: Al / SS316L | Entry: M20 / 3/4\" NPT | Output: 4-20mA+HART / Modbus", "Compatible_Controllers_Protocols": "Honeywell, Dräger, Yokogawa, Emerson, Siemens (4-20mA / HART / Modbus)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Splash Guard", "Optional_Accessories_SKU": "FG-CAL-022 (N2 Zero / 20.9% O2 Air), Remote Sensor Kit, Flow Cap", "Typical_Alarm_Setpoints": "Low: 19.5% Vol (Depletion) | High: 23.5% Vol (Enrichment)", "Cross_Reference_Equivalents": "Dräger Polytron 8100 EC (O2) | MSA ULTIMA X5000 (O2) | Crowcon XgardIQ (O2)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, EN 50104 Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Lead-Free O2 Sensor Cartridge, 1x Sintered SS Filter", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-GD-PRT-009", "URL_Slug": "msa-altair-4xr-multigas-portable", "Category_EN": "Gas Detectors", "Category_FA": "دتکتورهای گاز", "Subcategory_EN": "Portable Multi-Gas", "Product_Name_EN": "Portable Multi-Gas Personal Detector (LEL/O2/H2S/CO)", "Product_Name_FA": "دتکتور گاز پرتابل ۴ گاز (LEL / O2 / H2S / CO)", "Brand_Example": "MSA Safety", "Brand_Origin_Country": "USA", "Model_Series": "Altair 4XR", "Filter_Zone": "Zone 0", "Filter_Gas_or_Hazard_Type": "LEL/O2/H2S/CO", "Filter_SIL_Level": "", "Detection_Principle": "Catalytic + Electrochemical (XCell)", "Target_Gas_or_Hazard": "CH4 (LEL), O2, H2S, CO", "Measuring_Range_or_FOV": "0-100% LEL / 0-30% O2 / 0-200 ppm H2S", "Max_Detection_Distance_m": "Personal Breathing Zone", "Response_Time_T90_or_Alarm": "T90 < 15 sec", "Area_Classification_ATEX_IECEx": "Zone 0 / IIC / T4", "Protection_Type": "Ex ia", "IP_Rating": "IP68", "SIL_Rating": "", "Power_Supply_VDC": "Rechargeable Li-ion Battery", "Output_Signal_Protocol": "Visual / 95dB Audible / Vibrate (Non-Bluetooth Industrial Variant)", "Local_Display": "Backlit LCD", "Cable_Entry": "", "Enclosure_Material": "Rubberized Rugged Polymer", "Sensor_Window_or_Filter": "Hydrophobic Filter", "Ambient_Temp_Range_C": "-40 to +60 C", "Operating_Humidity_RH": "15-95% RH", "Mounting_Type": "Belt Clip / Shoulder Harness", "Refinery_Unit_Applications": "Confined Space Entry, Maintenance, Inspection, HSE Teams", "Applicable_Standards": "ATEX, IECEx, EN 60079", "Calibration_or_SelfTest": "Bump test & Auto-cal via Galaxy GX2 Dock", "Key_Accessories": "Charging Cradle, Sampling Pump, Calibration Cap", "Advantages": "4-year warranty; survives 7.5 m drop; fast XCell sensors", "Limitations_and_Risks": "Needs periodic charging and bump testing", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "1-3", "Warranty_Period": "4 Years", "Typical_Sensor_Lifespan": "4+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-TOX-005", "Image_Filename_Placeholder": "msa-altair-4xr.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور گاز پرتابل مقاوم ۴ گاز ویژه تیم‌های بهره‌برداری، تعمیرات و ورود به فضاهای بسته (Confined Space).", "Meta_Title_FA": "دتکتور گاز پرتابل ۴ گاز MSA Altair 4XR | خرید و قیمت", "Meta_Description_FA": "دتکتور گاز پرتابل ضدانفجار با درجه حفاظت IP68، سنسورهای سریع XCell و گارانتی ۴ ساله.", "SEO_Keywords": "portable gas detector, 4 gas detector, Altair 4XR, دتکتور گاز پرتابل", "Parent_Master_SKU": "FG-GD-PRT-009", "Variant_Ordering_Options": "Config: 4-Gas (LEL/O2/H2S/CO) | Pump: Diffusive / Motorized Probe | Charger: EU / UK / US", "Compatible_Controllers_Protocols": "MSA Galaxy GX2 Automated Test Dock (Wired/Dock Config, No Bluetooth)", "Mandatory_Accessories_SKU": "Charging Cradle, Belt Clip", "Optional_Accessories_SKU": "FG-CAL-022 (4-Gas Cal Cylinder), Motorized Sampling Pump, Confined Space Tubing", "Typical_Alarm_Setpoints": "LEL: 10%/20% | O2: 19.5%/23.5% | H2S: 10/15 ppm | CO: 25/100 ppm", "Cross_Reference_Equivalents": "Dräger X-am 2500 / 2800 | Honeywell BW Ultra / Icon+ | Crowcon Gas-Pro", "Vendor_Docs_Included": "ATEX/IECEx Cert, Factory Calibration Cert, User Manual, Quick Start Card", "Spare_Parts_Recommended_2Yr": "1x Hydrophobic Filter Pack, 1x Spare Li-ion Battery Pack, 1x Sensor Cap", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-FD-IR3-010", "URL_Slug": "honeywell-fs24x-triple-ir-flame-detector", "Category_EN": "Flame Detectors", "Category_FA": "دتکتورهای شعله", "Subcategory_EN": "Triple IR (IR3)", "Product_Name_EN": "Triple IR (IR3) Optical Flame Detector", "Product_Name_FA": "دتکتور شعله سه طیفه مادون قرمز (Triple IR / IR3)", "Brand_Example": "Emerson / Rosemount", "Brand_Origin_Country": "USA", "Model_Series": "Rosemount 975MR (Triple IR)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Flame", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Triple Infrared (IR3) Spectral Analysis", "Target_Gas_or_Hazard": "Hydrocarbon Fires (CH4, C3H8, Diesel)", "Measuring_Range_or_FOV": "FOV: 90° H x 90° V", "Max_Detection_Distance_m": "30 to 60 m", "Response_Time_T90_or_Alarm": "< 5 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d / Ex e", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal (18-32 VDC)", "Output_Signal_Protocol": "4-20 mA + HART / Modbus / Relays", "Local_Display": "Tri-color Status LED", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L / Copper-Free Al", "Sensor_Window_or_Filter": "Heated Sapphire Optical Window", "Ambient_Temp_Range_C": "-60 to +85 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Swivel Bracket Mount", "Refinery_Unit_Applications": "Compressor Shelter, Metering Station, Tank Farm, Manifold", "Applicable_Standards": "FM 3260, EN 54-10, IEC 61508, NFPA 72", "Calibration_or_SelfTest": "Continuous Optical Integrity (COP/BIT)", "Key_Accessories": "Swivel Mount, Sunshade, Air Shield, Test Lamp", "Advantages": "5-year warranty; 150,000+ hr MTBF; two-mode heated window; HART 7 & RS-485 Modbus", "Limitations_and_Risks": "Higher unit price; lens requires cleaning", "Vendor_Order_Code": "975MR2A6S1E2", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "6-10", "Warranty_Period": "3 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-FD-UVIR-011", "Image_Filename_Placeholder": "honeywell-fs24x-ir3.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, FM, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور شعله Triple IR با ایمنی بسیار بالا در برابر آلارم کاذب و برد تشخیص طولانی برای پالایشگاه گازی.", "Meta_Title_FA": "دتکتور شعله Triple IR مدل FS24X و 975MR | فروش تجهیزات F&G", "Meta_Description_FA": "خرید و بررسی فنی دتکتور شعله سه‌طیفه مادون قرمز IR3 با تاییدیه FM و SIL 2 مناسب پالایشگاه گازی.", "SEO_Keywords": "triple IR flame detector, IR3, FS24X, 975MR, دتکتور شعله مادون قرمز", "Parent_Master_SKU": "FG-FD-IR3-010", "Variant_Ordering_Options": "Housing: SS316L / Cu-Free Al | Entry: M20 / 3/4\" NPT | Output: 4-20mA+HART / Modbus / Relays", "Compatible_Controllers_Protocols": "Honeywell Safety Manager, Emerson DeltaV SIS, Yokogawa ProSafe-RS, Triconex (4-20mA / HART / Relays)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Swivel Mounting Bracket", "Optional_Accessories_SKU": "FG-CAL-023 (IR3 Test Lamp), Sunshade / Weather Shield, Air Shield", "Typical_Alarm_Setpoints": "Discrete: Fire Alarm / Warning / Fault (2oo3 voting typical in F&G PLC)", "Cross_Reference_Equivalents": "Rosemount 975MR (IR3) | MSA FL500 (MSIR) | Dräger Flame 5000 (CCTV+IR) | Det-Tronics X3301", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx/FM Cert, SIL 2 Cert, EN 54-10 Report, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Heated Sapphire Window Clean Kit, 1x O-Ring Seal Kit, 1x Weather Shield", "Scraped_Min_Price_USD": "4051.01", "Scraped_Source_URL": "Cabo Eletro (Part: 975MR2A6S1E2)", "Estimated_Shipping_Cost_USD": "118.00", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "4821.94", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "7232.92", "Price_Status": "Auto-Priced (Verified Ref)", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-FD-UVIR-011", "URL_Slug": "rosemount-975ur-uv-ir-flame-detector", "Category_EN": "Flame Detectors", "Category_FA": "دتکتورهای شعله", "Subcategory_EN": "UV/IR Dual Spectrum", "Product_Name_EN": "Combined UV/IR Optical Flame Detector", "Product_Name_FA": "دتکتور شعله ترکیبی UV/IR", "Brand_Example": "Emerson / Rosemount", "Brand_Origin_Country": "USA / Israel", "Model_Series": "975UR", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Flame", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Dual UV & Single IR", "Target_Gas_or_Hazard": "Hydrocarbon & Non-Hydrocarbon Fires", "Measuring_Range_or_FOV": "FOV: 90° H x 90° V", "Max_Detection_Distance_m": "15 to 30 m", "Response_Time_T90_or_Alarm": "< 3-5 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / Relays", "Local_Display": "Tri-color Status LED", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L / Aluminum", "Sensor_Window_or_Filter": "Heated Sapphire / Quartz Window", "Ambient_Temp_Range_C": "-40 to +75 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Swivel Bracket Mount", "Refinery_Unit_Applications": "Turbine Enclosure, Pump Room, Enclosed Areas", "Applicable_Standards": "FM 3260, EN 54-10, IEC 61508", "Calibration_or_SelfTest": "Automatic Built-In-Test (BIT)", "Key_Accessories": "Swivel Mount, Weather Shield, UV/IR Test Lamp", "Advantages": "Very fast response; lower cost than IR3", "Limitations_and_Risks": "UV tube can be blinded by heavy smoke or oil", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "6-10", "Warranty_Period": "3 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-FD-IR3-010", "Image_Filename_Placeholder": "rosemount-975ur.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور شعله ترکیبی UV/IR با سرعت پاسخ بالا، مناسب فضاهای نیمه‌بسته، توربین‌ها و پمپ‌خانه‌ها.", "Meta_Title_FA": "دتکتور شعله ترکیبی UV/IR روزمونت مدل 975UR", "Meta_Description_FA": "مشخصات فنی، کاتالوگ و استعلام قیمت دتکتور شعله UV/IR مناسب فضاهای نیمه‌بسته صنعتی.", "SEO_Keywords": "UV IR flame detector, 975UR, dual spectrum flame detector, دتکتور شعله UV/IR", "Parent_Master_SKU": "FG-FD-UVIR-011", "Variant_Ordering_Options": "Housing: SS316L / Al | Entry: M20 / 3/4\" NPT | Output: 4-20mA+HART / Relays", "Compatible_Controllers_Protocols": "Emerson DeltaV SIS, Honeywell Safety Manager, Yokogawa ProSafe-RS (4-20mA / HART / Dry Contacts)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Swivel Mounting Bracket", "Optional_Accessories_SKU": "FG-CAL-023 (UV/IR Test Lamp), Sunshade, Air Purge Adapter", "Typical_Alarm_Setpoints": "Discrete: Fire / Fault / Dirty Optics Warning", "Cross_Reference_Equivalents": "Honeywell FS20X (UV/IR) | MSA FL4000H | Det-Tronics X5200 (UV/IR)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx/FM Cert, SIL 2 Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Optical Window Seal Kit, 1x Weather Shield", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-FD-UV-012", "URL_Slug": "rosemount-975uf-uv-flame-detector", "Category_EN": "Flame Detectors", "Category_FA": "دتکتورهای شعله", "Subcategory_EN": "UV Only", "Product_Name_EN": "Single Spectrum UV Flame Detector", "Product_Name_FA": "دتکتور شعله فرابنفش (UV) تک‌طیفه", "Brand_Example": "Emerson / Rosemount", "Brand_Origin_Country": "USA", "Model_Series": "975UF", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Flame", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Ultraviolet (UV) Phototube", "Target_Gas_or_Hazard": "Fast-Igniting Fires, Hydrogen, Metals", "Measuring_Range_or_FOV": "FOV: 90° H x 90° V", "Max_Detection_Distance_m": "15 m", "Response_Time_T90_or_Alarm": "< 3 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + Relays", "Local_Display": "Status LED", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L / Al", "Sensor_Window_or_Filter": "Quartz Optical Window", "Ambient_Temp_Range_C": "-40 to +75 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Swivel Bracket Mount", "Refinery_Unit_Applications": "Enclosed Indoor Hazards, Chemical Storage, Hydrogen Areas", "Applicable_Standards": "FM 3260, EN 54-10, IEC 61508", "Calibration_or_SelfTest": "Manual/Auto UV Test", "Key_Accessories": "Swivel Mount, Weather Guard", "Advantages": "Economical; ultra-fast ignition detection", "Limitations_and_Risks": "False alarms from welding arcs/lightning outdoors", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "On Order", "Typical_Lead_Time_Weeks": "6-10", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "5-8 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-FD-UVIR-011", "Image_Filename_Placeholder": "rosemount-975uf-uv.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور شعله اقتصادی UV تک‌طیفه با سرعت پاسخ بسیار بالا مناسب فضاهای بسته بدون قوس جوشکاری.", "Meta_Title_FA": "دتکتور شعله UV تک‌طیفه ضدانفجار مدل 975UF", "Meta_Description_FA": "بررسی مزایا، محدودیت‌ها و قیمت دتکتور شعله فرابنفش (UV) مناسب محیط‌های بسته پالایشگاهی.", "SEO_Keywords": "UV flame detector, 975UF, دتکتور شعله فرابنفش", "Parent_Master_SKU": "FG-FD-UV-012", "Variant_Ordering_Options": "Housing: SS316L / Al | Entry: M20 / 3/4\" NPT | Output: 4-20mA / Relays", "Compatible_Controllers_Protocols": "Emerson, Honeywell, Yokogawa, Conventional F&G Panels (4-20mA / Relay)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Swivel Mounting Bracket", "Optional_Accessories_SKU": "FG-CAL-023 (UV Test Lamp), Sunshade", "Typical_Alarm_Setpoints": "Discrete: Fire / Fault", "Cross_Reference_Equivalents": "Det-Tronics X2200 (UV) | Spectrex SharpEye 40/40U", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Quartz Lens Cleaning Kit, 1x O-Ring Kit", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-FD-MSIR-013", "URL_Slug": "msa-fl500-h2-multi-spectrum-flame", "Category_EN": "Flame Detectors", "Category_FA": "دتکتورهای شعله", "Subcategory_EN": "Multi-Spectrum IR (H2)", "Product_Name_EN": "Multi-Spectrum IR Flame Detector (Hydrogen Capable)", "Product_Name_FA": "دتکتور شعله چندطیفه IR (مناسب هیدروژن و هیدروکربن)", "Brand_Example": "MSA Safety", "Brand_Origin_Country": "USA", "Model_Series": "FL500-H2", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Flame", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Multi-Spectrum IR", "Target_Gas_or_Hazard": "Hydrogen (H2) & Hydrocarbon Fires", "Measuring_Range_or_FOV": "FOV: 100° H x 90° V", "Max_Detection_Distance_m": "30 to 45 m", "Response_Time_T90_or_Alarm": "< 5 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / Modbus / Relays", "Local_Display": "Status LED Indicator", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L", "Sensor_Window_or_Filter": "Heated Sapphire Window", "Ambient_Temp_Range_C": "-40 to +75 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Swivel Mount Bracket", "Refinery_Unit_Applications": "Hydrogen Unit, Reformer, Fuel Gas Manifold", "Applicable_Standards": "FM 3260, EN 54-10, IEC 61508", "Calibration_or_SelfTest": "Continuous Optical Path Monitoring (COPM)", "Key_Accessories": "Swivel Mount, Sun/Weather Shield, Air Purge", "Advantages": "Detects invisible Hydrogen flames; high false alarm rejection", "Limitations_and_Risks": "Premium price tier", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "On Order", "Typical_Lead_Time_Weeks": "8-12", "Warranty_Period": "3 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-FD-IR3-010", "Image_Filename_Placeholder": "msa-fl500-h2.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور شعله چندطیفه تخصصی برای تشخیص شعله‌های نامرئی هیدروژن و آتش‌های هیدروکربنی.", "Meta_Title_FA": "دتکتور شعله هیدروژن MSA FL500-H2 | تجهیزات ایمنی", "Meta_Description_FA": "دتکتور شعله چندطیفه IR مخصوص واحدهای هیدروژن و ریفرمر با ایمنی بالا در برابر خطا.", "SEO_Keywords": "hydrogen flame detector, multi-spectrum IR, FL500, دتکتور شعله هیدروژن", "Parent_Master_SKU": "FG-FD-MSIR-013", "Variant_Ordering_Options": "Fuel: H2 / Hydrocarbon | Housing: SS316L | Entry: M20 / 3/4\" NPT | Output: 4-20mA+HART / Modbus", "Compatible_Controllers_Protocols": "MSA, Honeywell Safety Manager, Yokogawa ProSafe-RS, Triconex (4-20mA / HART / Modbus)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Swivel Mount Bracket", "Optional_Accessories_SKU": "FG-CAL-023 (H2/MSIR Test Lamp), Sunshade, Air Shield", "Typical_Alarm_Setpoints": "Discrete: Fire Alarm / Warning / Fault", "Cross_Reference_Equivalents": "Det-Tronics X3302 (H2) | Spectrex SharpEye 40/40M (H2/HC) | Honeywell FS24X (w/ H2 option)", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx/FM Cert, SIL 2 Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Optical Window Cleaning Kit, 1x O-Ring Kit", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-AGLD-014", "URL_Slug": "rosemount-incus-ultrasonic-leak-detector", "Category_EN": "Acoustic Gas Leak Detectors", "Category_FA": "دتکتورهای نشت گاز آکوستیک", "Subcategory_EN": "Ultrasonic (AGLD)", "Product_Name_EN": "Ultrasonic Acoustic Gas Leak Detector", "Product_Name_FA": "دتکتور نشت گاز آکوستیک / التراسونیک", "Brand_Example": "Emerson / Rosemount", "Brand_Origin_Country": "UK / USA", "Model_Series": "Incus", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Acoustic Leak", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Ultrasonic Acoustic (25-100 kHz)", "Target_Gas_or_Hazard": "Pressurized Gas Leaks (> 10 bar)", "Measuring_Range_or_FOV": "360° Coverage Area", "Max_Detection_Distance_m": "10 to 20 m radius", "Response_Time_T90_or_Alarm": "< 1 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC nominal", "Output_Signal_Protocol": "4-20 mA + HART / Modbus / Relays", "Local_Display": "Status LED", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "SS 316L", "Sensor_Window_or_Filter": "Protective Acoustic Mesh", "Ambient_Temp_Range_C": "-40 to +65 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Pole / Wall Mount", "Refinery_Unit_Applications": "High-Pressure Gas Compressor, Export Pipeline, Wellhead", "Applicable_Standards": "IEC 60079, IEC 61508", "Calibration_or_SelfTest": "In-situ ultrasonic self-test + acoustic simulator", "Key_Accessories": "Sunshade, Mounting Bracket, Acoustic Test Tool", "Advantages": "Instant detection regardless of wind direction", "Limitations_and_Risks": "Does not measure %LEL; requires high-pressure leak", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "On Order", "Typical_Lead_Time_Weeks": "8-14", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-GD-OPIR-003", "Image_Filename_Placeholder": "rosemount-incus.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور نشت گاز آکوستیک التراسونیک بدون نیاز به تماس مستقیم با گاز و مستقل از جهت باد، مناسب فشارهای بالا.", "Meta_Title_FA": "دتکتور نشت گاز آکوستیک روزمونت Incus | خرید و مشاوره", "Meta_Description_FA": "تشخیص آنی نشت گازهای پرفشار با تکنولوژی التراسونیک بدون وابستگی به جهت باد در پالایشگاه گازی.", "SEO_Keywords": "ultrasonic gas leak detector, acoustic leak detector, Rosemount Incus, دتکتور نشت آکوستیک", "Parent_Master_SKU": "FG-AGLD-014", "Variant_Ordering_Options": "Housing: SS316L | Entry: M20 / 3/4\" NPT | Output: 4-20mA+HART / Modbus / Relays", "Compatible_Controllers_Protocols": "Emerson DeltaV SIS, Honeywell Safety Manager, Yokogawa ProSafe-RS (4-20mA / HART / Modbus)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Mounting Bracket", "Optional_Accessories_SKU": "Acoustic Simulator Test Tool, Sunshade", "Typical_Alarm_Setpoints": "Trigger: 68-100 dB Ultrasonic (Configurable, above background noise)", "Cross_Reference_Equivalents": "MSA Gassonic Observer-i | Honeywell Searchline Acoustic | Crowcon", "Vendor_Docs_Included": "ISA-20 Datasheet, ATEX/IECEx Cert, SIL 2 Cert, Acoustic Coverage Guide, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Protective Acoustic Mesh Screen, 1x O-Ring Seal Kit", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-SMK-015", "URL_Slug": "apollo-orbis-is-optical-smoke-detector", "Category_EN": "Fire & Smoke Detectors", "Category_FA": "دتکتورهای دود و حرارت", "Subcategory_EN": "Explosion-Proof Optical Smoke", "Product_Name_EN": "Addressable / Conventional Optical Smoke Detector (Ex ia)", "Product_Name_FA": "دتکتور دود اپتیکال ضدانفجار", "Brand_Example": "Apollo / Honeywell", "Brand_Origin_Country": "UK", "Model_Series": "Orbis IS", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Smoke", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Photoelectric / Optical Scatter", "Target_Gas_or_Hazard": "Smoke Particles (Combustion)", "Measuring_Range_or_FOV": "Coverage: ~60-100 m2", "Max_Detection_Distance_m": "Ceiling Mount", "Response_Time_T90_or_Alarm": "< 10-30 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex ia", "IP_Rating": "IP44 / IP65", "SIL_Rating": "SIL 2 (loop dependent)", "Power_Supply_VDC": "24 VDC (via IS Barrier)", "Output_Signal_Protocol": "Conventional 2-wire / Addressable", "Local_Display": "Alarm LED", "Cable_Entry": "via IS Base / M20 Gland", "Enclosure_Material": "Flame-Retardant Polycarbonate", "Sensor_Window_or_Filter": "Optical Chamber Mesh", "Ambient_Temp_Range_C": "-20 to +60 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Ceiling Mount", "Refinery_Unit_Applications": "Control Room, Substation, Analyzer House, Battery Room", "Applicable_Standards": "EN 54-7, NFPA 72, IEC 60079", "Calibration_or_SelfTest": "Aerosol Smoke Test Spray", "Key_Accessories": "IS Barrier, Mounting Base, Protective Cage", "Advantages": "Fast response to smoldering fires; low cost", "Limitations_and_Risks": "Not suitable for dusty/outdoor refinery areas", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "2-4", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "8-10 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-HT-017", "Image_Filename_Placeholder": "apollo-orbis-is-smoke.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, EN 54", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور دود اپتیکال دارای گواهی ضدانفجار Ex ia مناسب اتاق کنترل، پست برق و شلتر آنالایزر.", "Meta_Title_FA": "دتکتور دود ضدانفجار Apollo Orbis IS | فروش تجهیزات اعلام حریق", "Meta_Description_FA": "مشخصات فنی و خرید دتکتور دود اپتیکال ضدانفجار با تاییدیه Ex ia و EN 54-7 مناسب محیط‌های صنعتی.", "SEO_Keywords": "explosion proof smoke detector, Ex ia smoke detector, دتکتور دود ضدانفجار", "Parent_Master_SKU": "FG-SMK-015", "Variant_Ordering_Options": "Protocol: Conventional / Addressable | Base: Standard / Diode / Relay", "Compatible_Controllers_Protocols": "Apollo, Honeywell Notifier, Siemens Cerberus, F&G Safety PLC (via IS Barrier FG-INF-026)", "Mandatory_Accessories_SKU": "FG-INF-026 (IS Barrier), IS Mounting Base", "Optional_Accessories_SKU": "Protective Wire Cage, Aerosol Smoke Test Spray", "Typical_Alarm_Setpoints": "EN 54-7 Standard Optical Density Alarm Threshold", "Cross_Reference_Equivalents": "Hochiki SLR-E-IS | Honeywell Orbis IS | Siemens FDO241-Ex", "Vendor_Docs_Included": "ATEX/IECEx Cert, EN 54-7 Cert, SIL Cert (if loop certified), IOM Manual", "Spare_Parts_Recommended_2Yr": "2x Spare Detector Heads (10% of installed qty typical)", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-ASD-016", "URL_Slug": "xtralis-vesda-e-vep-aspirating-smoke", "Category_EN": "Fire & Smoke Detectors", "Category_FA": "دتکتورهای دود و حرارت", "Subcategory_EN": "Aspirating Smoke Detection (ASD)", "Product_Name_EN": "Aspirating Smoke Detection System (VESDA)", "Product_Name_FA": "دتکتور مکشی دود (ASD / VESDA) بسیار حساس", "Brand_Example": "Honeywell / Xtralis", "Brand_Origin_Country": "Australia / UK", "Model_Series": "VESDA-E VEP", "Filter_Zone": "Safe Area", "Filter_Gas_or_Hazard_Type": "Smoke", "Filter_SIL_Level": "", "Detection_Principle": "Active Air Sampling Laser Chamber", "Target_Gas_or_Hazard": "Ultra-Early Trace Smoke Particles", "Measuring_Range_or_FOV": "Coverage: up to 2,000 m2", "Max_Detection_Distance_m": "Pipe Network (up to 100+ m)", "Response_Time_T90_or_Alarm": "< 5-15 sec", "Area_Classification_ATEX_IECEx": "Safe Area (or with Ex filter options)", "Protection_Type": "", "IP_Rating": "IP40", "SIL_Rating": "", "Power_Supply_VDC": "24 VDC", "Output_Signal_Protocol": "Relays / Modbus / Ethernet / VESDAnet", "Local_Display": "LED Bar / Graphic Display", "Cable_Entry": "25mm Sampling Pipe Inlet", "Enclosure_Material": "ABS Industrial Enclosure", "Sensor_Window_or_Filter": "Replaceable Air Filter Cartridge", "Ambient_Temp_Range_C": "0 to +39 C", "Operating_Humidity_RH": "10-95% RH", "Mounting_Type": "Wall Mount + CPVC/ABS Pipe Network", "Refinery_Unit_Applications": "Central Control Room (CCR), DCS Rack Room, Substation, Telecom", "Applicable_Standards": "EN 54-20, UL 268, NFPA 72", "Calibration_or_SelfTest": "Scheduled pipe airflow & filter check", "Key_Accessories": "Sampling Pipe Kit, Filter Cartridge, PSU", "Advantages": "Earliest possible fire warning before visible smoke", "Limitations_and_Risks": "Higher cost than point smoke detectors", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-6", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-SMK-015", "Image_Filename_Placeholder": "vesda-e-vep.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "EN 54-20, UL, FM", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "سیستم مکشی دود VESDA با حساسیت فوق‌العاده بالا جهت حفاظت از اتاق‌های سرور، کنترل مرکزی و پست‌های برق.", "Meta_Title_FA": "سیستم مکشی دود VESDA-E VEP | تشخیص بسیار زودرس حریق", "Meta_Description_FA": "معرفی، طراحی و خرید دتکتور مکشی دود VESDA مخصوص اتاق‌های DCS، رک‌روم و پست‌های برق پالایشگاهی.", "SEO_Keywords": "VESDA, aspirating smoke detector, ASD system, دتکتور مکشی دود", "Parent_Master_SKU": "FG-ASD-016", "Variant_Ordering_Options": "Pipes: 1-Pipe / 4-Pipe | Display: LED / Graphic LCD | Protocol: Relays / Modbus / Ethernet", "Compatible_Controllers_Protocols": "Honeywell Notifier, Siemens, Yokogawa/Honeywell F&G PLC (Relays / Modbus TCP / VESDAnet)", "Mandatory_Accessories_SKU": "25mm CPVC/ABS Sampling Pipe Network, 24VDC PSU with Battery Backup", "Optional_Accessories_SKU": "Replacement Filter Cartridge, Pipe End-Cap", "Typical_Alarm_Setpoints": "4 Levels: Alert (0.05%), Action (0.1%), Fire 1 (0.2%), Fire 2 (2.0% obs/m)", "Cross_Reference_Equivalents": "Siemens FDA241 | Wagner TITANUS | Hochiki FIRElink", "Vendor_Docs_Included": "EN 54-20 Cert, UL/FM Cert, ASPIRE Pipe Calculation Report, IOM Manual", "Spare_Parts_Recommended_2Yr": "2x Air Filter Cartridges (VSP-962)", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-HT-017", "URL_Slug": "eaton-medc-hd12-heat-detector", "Category_EN": "Fire & Smoke Detectors", "Category_FA": "دتکتورهای دود و حرارت", "Subcategory_EN": "Fixed Temp / Rate-of-Rise Heat", "Product_Name_EN": "Explosion-Proof Heat Detector (Fixed / Rate-of-Rise)", "Product_Name_FA": "دتکتور حرارتی ضدانفجار (دمای ثابت / افزایش دما)", "Brand_Example": "Eaton / MEDC", "Brand_Origin_Country": "UK", "Model_Series": "HD12 / Orbis IS Heat", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Heat", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Thermistor / Bimetallic Strip", "Target_Gas_or_Hazard": "Ambient Heat / Rapid Temp Rise", "Measuring_Range_or_FOV": "Class A1/A2/B (57/70/90 C)", "Max_Detection_Distance_m": "Ceiling / Local", "Response_Time_T90_or_Alarm": "< 30-60 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d / Ex ia", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2 (system dependent)", "Power_Supply_VDC": "24 VDC", "Output_Signal_Protocol": "Conventional / Addressable / Relay", "Local_Display": "Status LED", "Cable_Entry": "2 x M20x1.5", "Enclosure_Material": "SS 316L / Copper-Free Al", "Sensor_Window_or_Filter": "Protected Thermal Probe", "Ambient_Temp_Range_C": "-40 to +85 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Ceiling / Structure Mount", "Refinery_Unit_Applications": "Turbine Enclosure, Generator Room, Cable Vault", "Applicable_Standards": "EN 54-5, NFPA 72, IEC 60079", "Calibration_or_SelfTest": "Heat gun / Calibrated thermal tester", "Key_Accessories": "Mounting Bracket, Weather Guard", "Advantages": "Immune to dust, steam, and fumes", "Limitations_and_Risks": "Slower than smoke or flame detectors", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-8", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-SMK-015", "Image_Filename_Placeholder": "medc-hd12-heat.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, EN 54-5", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "دتکتور حرارتی ضدانفجار مقاوم در برابر گردوغبار و بخار، مناسب اتاق توربین و داکت‌های کابل.", "Meta_Title_FA": "دتکتور حرارتی ضدانفجار MEDC HD12 | تجهیزات اعلام حریق", "Meta_Description_FA": "خرید دتکتور حرارتی دمای ثابت و نرخ افزایش دما مناسب مناطق پرگردوغبار و اتاق‌های توربین.", "SEO_Keywords": "explosion proof heat detector, rate of rise heat detector, دتکتور حرارتی ضدانفجار", "Parent_Master_SKU": "FG-HT-017", "Variant_Ordering_Options": "Trip Temp: 57°C / 70°C / 90°C | Mode: Fixed / Rate-of-Rise | Protection: Ex d / Ex ia", "Compatible_Controllers_Protocols": "All F&G Safety PLCs & Conventional/Addressable Fire Panels", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland) or FG-INF-026 (IS Barrier for Ex ia)", "Optional_Accessories_SKU": "Mounting Bracket, Weather Guard", "Typical_Alarm_Setpoints": "Fixed: 57°C / 70°C / 90°C | RoR: > 8°C/min", "Cross_Reference_Equivalents": "Apollo Orbis IS Heat | Hochiki DCD-1E-IS | MEDC HD12", "Vendor_Docs_Included": "ATEX/IECEx Cert, EN 54-5 Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Spare Thermal Detector Unit", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-LHD-018", "URL_Slug": "protectowire-phsc-linear-heat-cable", "Category_EN": "Fire & Smoke Detectors", "Category_FA": "دتکتورهای دود و حرارت", "Subcategory_EN": "Linear Heat Detection (LHDC)", "Product_Name_EN": "Linear Heat Detection Cable (Digital / Fiber Optic)", "Product_Name_FA": "کابل تشخیص حرارت خطی (LHDC)", "Brand_Example": "Protectowire / Patol", "Brand_Origin_Country": "USA / UK", "Model_Series": "PHSC", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Heat", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Digital Heat Sensitive Polymer", "Target_Gas_or_Hazard": "Overheat / Fire along Cable Trays or Tanks", "Measuring_Range_or_FOV": "Trip Temps: 68, 88, 105, 138 C", "Max_Detection_Distance_m": "Up to several km", "Response_Time_T90_or_Alarm": "< 10 sec", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex ia (with Barrier)", "IP_Rating": "IP67", "SIL_Rating": "SIL 2 (controller dependent)", "Power_Supply_VDC": "24 VDC (Controller)", "Output_Signal_Protocol": "Dry Contact Relay / Modbus / Addressable", "Local_Display": "Controller LCD/LED", "Cable_Entry": "Explosion-Proof Junction Box", "Enclosure_Material": "PVC / Fluoropolymer / SS Overbraid", "Sensor_Window_or_Filter": "", "Ambient_Temp_Range_C": "-40 to +85 C", "Operating_Humidity_RH": "100% RH", "Mounting_Type": "Clip / Tie to Cable Tray / Tank Rim", "Refinery_Unit_Applications": "Cable Trays, Floating Roof Tank Seals, Pipe Racks", "Applicable_Standards": "UL 521, FM 3210, NFPA 72", "Calibration_or_SelfTest": "End-of-Line Resistor / Heat Test Section", "Key_Accessories": "End-of-Line Box, Mounting Clips, Barrier", "Advantages": "Continuous protection across long assets", "Limitations_and_Risks": "Digital type must be replaced after fire melt", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-8", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "FG-HT-017", "Image_Filename_Placeholder": "protectowire-lhdc.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "UL, FM, ATEX (w/ barrier)", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "کابل تشخیص حرارت خطی مناسب پایش مداوم سینی‌های کابل، لبه مخازن سقف شناور و پایپ‌رک‌ها.", "Meta_Title_FA": "کابل حرارتی خطی Protectowire LHDC | فروش و اجرا", "Meta_Description_FA": "مشخصات فنی، دماهای عمل‌کرد (68 تا 138 درجه) و استعلام قیمت کابل تشخیص حرارت خطی.", "SEO_Keywords": "linear heat detection cable, LHDC, Protectowire, کابل حرارتی خطی", "Parent_Master_SKU": "FG-LHD-018", "Variant_Ordering_Options": "Trip Temp: 68 / 88 / 105 / 138°C | Jacket: PVC / Fluoropolymer / SS Braid", "Compatible_Controllers_Protocols": "Protectowire CTM-530, F&G Safety PLC (via Dry Contact / IS Barrier FG-INF-026)", "Mandatory_Accessories_SKU": "End-of-Line Box, FG-INF-026 (IS Barrier for Zone 1), Cable Tray Clips", "Optional_Accessories_SKU": "Splice Connectors, Zone Junction Box (FG-INF-024)", "Typical_Alarm_Setpoints": "Trip at cable rated melting temperature (68°C–138°C)", "Cross_Reference_Equivalents": "Patol Analogue/Digital LHDC | Bandweaver Fiber Optic DTS | Kidde Alarmline", "Vendor_Docs_Included": "UL/FM Cert, ATEX Cert (w/ barrier), Installation Guide", "Spare_Parts_Recommended_2Yr": "100m Spare Cable Reel, 2x Splice Kits, 2x EOL Resistors", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-MCP-019", "URL_Slug": "eaton-medc-bg2-manual-call-point", "Category_EN": "Alarm & Initiation Devices", "Category_FA": "شستی اعلام حریق و تجهیزات هشدار", "Subcategory_EN": "Manual Call Point (MCP)", "Product_Name_EN": "Explosion-Proof Manual Call Point (Break Glass)", "Product_Name_FA": "شستی اعلام حریق دستی ضدانفجار (MCP)", "Brand_Example": "Eaton / MEDC", "Brand_Origin_Country": "UK", "Model_Series": "BG2 / BG3", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Manual Alarm", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Manual Break Glass / Push Button", "Target_Gas_or_Hazard": "Manual Fire / ESD Alarm Initiation", "Measuring_Range_or_FOV": "", "Max_Detection_Distance_m": "Manual Operation", "Response_Time_T90_or_Alarm": "Instant", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4/T6", "Protection_Type": "Ex d / Ex e / Ex ia", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2", "Power_Supply_VDC": "24 VDC", "Output_Signal_Protocol": "NO/NC Dry Contact / 4-20 mA", "Local_Display": "Optional LED Indicator", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "GRP / SS 316L", "Sensor_Window_or_Filter": "Tempered Glass / Resettable Element", "Ambient_Temp_Range_C": "-40 to +70 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Wall / Stanchion Mount", "Refinery_Unit_Applications": "All Refinery Process Areas, Escape Routes", "Applicable_Standards": "EN 54-11, IEC 60079, NFPA 72, IPS", "Calibration_or_SelfTest": "Test key functional check", "Key_Accessories": "Lift Flap, Stainless Tag, Spare Glass", "Advantages": "Corrosion-resistant GRP or SS 316L; color coded", "Limitations_and_Risks": "Needs physical access and clear signage", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "2-4", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "medc-bg2-mcp.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "شستی اعلام حریق و توقف اضطراری ضدانفجار با بدنه GRP یا استیل 316L مقاوم در برابر خوردگی.", "Meta_Title_FA": "شستی اعلام حریق ضدانفجار MEDC BG2 | خرید تجهیزات F&G", "Meta_Description_FA": "استعلام قیمت شستی اعلام حریق دستی و ESD ضدانفجار با بدنه GRP و درجه حفاظت IP66/67.", "SEO_Keywords": "explosion proof manual call point, MEDC BG2, شستی اعلام حریق ضدانفجار", "Parent_Master_SKU": "FG-MCP-019", "Variant_Ordering_Options": "Color: Red (Fire) / Yellow (Gas) / Blue (ESD) | Element: Break Glass / Push Button | Entry: M20 / NPT", "Compatible_Controllers_Protocols": "All F&G Safety PLCs & Fire Panels (NO/NC Contact / EOL & Series Resistors)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), Lift-Flap Cover (recommended outdoors)", "Optional_Accessories_SKU": "Spare Glass Elements, Test Key, Stainless Tag Plate", "Typical_Alarm_Setpoints": "Discrete: Instant Manual Activation", "Cross_Reference_Equivalents": "Cooper/Eaton MEDC BG3 | Cortem M-EX | Stahl 8040 | R.Stahl", "Vendor_Docs_Included": "ATEX/IECEx Cert, SIL 2 Cert, EN 54-11 Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "5x Spare Break-Glass Elements, 1x Test Key, 1x Gasket", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-SND-020", "URL_Slug": "eaton-medc-db3b-sounder-horn", "Category_EN": "Alarm & Initiation Devices", "Category_FA": "شستی اعلام حریق و تجهیزات هشدار", "Subcategory_EN": "Explosion-Proof Sounder / Horn", "Product_Name_EN": "Explosion-Proof Acoustic Sounder / Alarm Horn", "Product_Name_FA": "آژیر صوتی / بوق هشدار ضدانفجار", "Brand_Example": "Eaton / MEDC", "Brand_Origin_Country": "UK", "Model_Series": "DB3B / DB4", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Audible Alarm", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Acoustic Horn (Multi-tone)", "Target_Gas_or_Hazard": "Audible Fire & Gas Evacuation Alarm", "Measuring_Range_or_FOV": "Up to 122 dB(A) @ 1m", "Max_Detection_Distance_m": "High Acoustic Coverage", "Response_Time_T90_or_Alarm": "Instant", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2 (applicable models)", "Power_Supply_VDC": "24 VDC", "Output_Signal_Protocol": "Switchable Tone Inputs / EOL", "Local_Display": "", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "GRP / SS 316L Flare", "Sensor_Window_or_Filter": "Flare Horn", "Ambient_Temp_Range_C": "-40 to +70 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Wall / Pole Mount", "Refinery_Unit_Applications": "High-Noise Process Areas, Compressor Houses, Flare Yard", "Applicable_Standards": "EN 54-3, IEC 60079, NFPA 72", "Calibration_or_SelfTest": "Periodic functional activation test", "Key_Accessories": "Mounting Bracket, Weather Guard, Resistor", "Advantages": "Very high SPL for noisy refinery zones; 27+ tones", "Limitations_and_Risks": "Requires acoustic study to avoid dead spots", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "2-4", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "medc-db3b-sounder.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "آژیر بوقی ضدانفجار با شدت صوت بالا (تا 122 دسی‌بل) جهت اعلام خطر در محیط‌های پرسر‌وصدای پالایشگاهی.", "Meta_Title_FA": "آژیر صوتی ضدانفجار MEDC DB3B | شدت صوت 122 دسی‌بل", "Meta_Description_FA": "خرید آژیر بوقی ضدانفجار با 27 تن صدای قابل انتخاب و تاییدیه ATEX مناسب پالایشگاه گاز.", "SEO_Keywords": "explosion proof sounder, MEDC DB3B, alarm horn, آژیر ضدانفجار", "Parent_Master_SKU": "FG-SND-020", "Variant_Ordering_Options": "Voltage: 24VDC / 110VAC / 230VAC | Color: Red / Yellow / Black | Entry: M20 / 3/4\" NPT", "Compatible_Controllers_Protocols": "All F&G Safety PLCs, Fire Panels & Relay Outputs (24VDC Supervised Line)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland), EOL Monitoring Resistor", "Optional_Accessories_SKU": "Mounting Bracket, Weather Guard, Stainless Tag", "Typical_Alarm_Setpoints": "Tone 1: General Gas Alarm | Tone 2: Fire Evacuation (Project C&E)", "Cross_Reference_Equivalents": "E2S BExS110D / GNExS1 | Federal Signal | Cortem", "Vendor_Docs_Included": "ATEX/IECEx Cert, EN 54-3 Cert, SIL 2 Cert, Acoustic dB Chart", "Spare_Parts_Recommended_2Yr": "1x Gasket & Entry Plug Kit", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-BCN-021", "URL_Slug": "eaton-medc-xb15-xenon-beacon", "Category_EN": "Alarm & Initiation Devices", "Category_FA": "شستی اعلام حریق و تجهیزات هشدار", "Subcategory_EN": "Explosion-Proof Xenon/LED Beacon", "Product_Name_EN": "Explosion-Proof Strobe / Flashing Beacon", "Product_Name_FA": "چراغ هشداردهنده چشمک‌زن (بیکن) ضدانفجار", "Brand_Example": "Eaton / MEDC", "Brand_Origin_Country": "UK", "Model_Series": "XB11 / XB15", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Visual Alarm", "Filter_SIL_Level": "SIL 2", "Detection_Principle": "Xenon Flash Tube / High-Intensity LED", "Target_Gas_or_Hazard": "Visual Fire / Gas Alarm (Red/Amber/Blue)", "Measuring_Range_or_FOV": "5J to 15J Xenon / High Candela LED", "Max_Detection_Distance_m": "Wide Visual Coverage", "Response_Time_T90_or_Alarm": "Instant", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d", "IP_Rating": "IP66/67", "SIL_Rating": "SIL 2 (applicable models)", "Power_Supply_VDC": "24 VDC", "Output_Signal_Protocol": "2-wire Power Activation", "Local_Display": "Colored Lens Dome", "Cable_Entry": "2 x M20x1.5 or 3/4\" NPT(F)", "Enclosure_Material": "GRP / SS 316L + Glass Dome", "Sensor_Window_or_Filter": "Polycarbonate/Glass Colored Dome", "Ambient_Temp_Range_C": "-40 to +70 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Wall / Pole / Ceiling Mount", "Refinery_Unit_Applications": "All Process Units, High-Noise Areas, Entry Gates", "Applicable_Standards": "EN 54-23, IEC 60079, NFPA 72", "Calibration_or_SelfTest": "Visual lamp integrity check", "Key_Accessories": "Wire Lens Guard, Sunshield, Color Lens", "Advantages": "Essential where hearing protection is worn", "Limitations_and_Risks": "Sunlight glare can reduce visibility", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "2-4", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "8-10 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "medc-xb15-beacon.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "بیکن چشمک‌زن ضدانفجار با رنگ‌بندی استاندارد (قرمز، کهربایی، آبی) جهت هشدار بصری در مناطق پرصدا.", "Meta_Title_FA": "چراغ چشمک‌زن (بیکن) ضدانفجار MEDC XB15", "Meta_Description_FA": "فروش بیکن چشمک‌زن ضدانفجار زنون و LED با لنز رنگی استاندارد مناسب واحدهای فرآیندی نفت و گاز.", "SEO_Keywords": "explosion proof beacon, MEDC XB15, چراغ چشمک زن ضدانفجار", "Parent_Master_SKU": "FG-BCN-021", "Variant_Ordering_Options": "Lens Color: Red / Amber / Blue / Green | Power: 5J / 10J / 15J Xenon or LED | Voltage: 24VDC / 230VAC", "Compatible_Controllers_Protocols": "All F&G Safety PLCs & Fire Alarm Notification Loops (24VDC)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d Gland)", "Optional_Accessories_SKU": "Wire Lens Guard, Sunshield, Color Dome Replacement", "Typical_Alarm_Setpoints": "Red: Fire | Amber/Yellow: Gas Leak | Blue: CO2/Inergen/ESD", "Cross_Reference_Equivalents": "E2S BExBG05D / GNExB1 | Federal Signal | Cortem EVG", "Vendor_Docs_Included": "ATEX/IECEx Cert, EN 54-23 Cert, SIL 2 Cert, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Spare Xenon Flash Tube / LED Module, 1x Lens Dome Gasket", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-CAL-022", "URL_Slug": "calibration-gas-cylinder-ch4-h2s-co", "Category_EN": "Calibration & Test Equipment", "Category_FA": "تجهیزات کالیبراسیون و تست", "Subcategory_EN": "Calibration Gas Cylinders", "Product_Name_EN": "Calibration Gas Cylinder (CH4, H2S, CO, SO2, O2)", "Product_Name_FA": "سیلندر گاز کالیبراسیون استاندارد (تک‌گاز / مولتی‌گاز)", "Brand_Example": "Dräger / Honeywell / Calgaz", "Brand_Origin_Country": "UK / USA / Germany", "Model_Series": "Calgaz 6D / 10AL / 58L", "Filter_Zone": "Safe Area", "Filter_Gas_or_Hazard_Type": "Calibration", "Filter_SIL_Level": "", "Detection_Principle": "Certified Reference Gas Mixture", "Target_Gas_or_Hazard": "CH4 (50% LEL), H2S (25 ppm), CO, O2, SO2", "Measuring_Range_or_FOV": "58L / 110L Disposable Aluminum", "Max_Detection_Distance_m": "", "Response_Time_T90_or_Alarm": "", "Area_Classification_ATEX_IECEx": "N/A (Transported per DG rules)", "Protection_Type": "", "IP_Rating": "", "SIL_Rating": "", "Power_Supply_VDC": "", "Output_Signal_Protocol": "", "Local_Display": "Pressure Gauge on Regulator", "Cable_Entry": "C10 / CGA 600 Valve", "Enclosure_Material": "Aluminum / Steel Cylinder", "Sensor_Window_or_Filter": "", "Ambient_Temp_Range_C": "0 to +50 C (storage)", "Operating_Humidity_RH": "", "Mounting_Type": "Portable Carrying Case", "Refinery_Unit_Applications": "F&G Maintenance Workshop, Field Calibration", "Applicable_Standards": "ISO 6141, NIST Traceable", "Calibration_or_SelfTest": "Certificate of Analysis (CoA) included", "Key_Accessories": "Fixed Flow Regulator, Tubing, Calibration Cap", "Advantages": "Required for periodic SIL proof tests & accuracy", "Limitations_and_Risks": "Shelf life 12-24 months for reactive gases (H2S/SO2)", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "1-2", "Warranty_Period": "12-24 Months Shelf Life", "Typical_Sensor_Lifespan": "Single-Use", "Price_Type": "Fixed / Inquiry", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "calibration-gas-cylinder.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "NIST Traceable, CoA", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "کپسول گاز کالیبراسیون استاندارد دارای سرتیفیکیت آنالیز (CoA) جهت کالیبراسیون دوره‌ای دتکتورهای ثابت و پرتابل.", "Meta_Title_FA": "خرید کپسول گاز کالیبراسیون CH4, H2S, CO, O2 | تجهیزات F&G", "Meta_Description_FA": "فروش سیلندرهای گاز کالیبراسیون یک‌بارمصرف با رگولاتور و سرتیفیکیت معتبر ویژه پالایشگاه گازی.", "SEO_Keywords": "calibration gas cylinder, Calgaz, کپسول گاز کالیبراسیون, گاز تست دتکتور", "Parent_Master_SKU": "FG-CAL-022", "Variant_Ordering_Options": "Gas: CH4 50%LEL / H2S 25ppm / CO 100ppm / SO2 10ppm / O2 20.9% | Volume: 58L / 110L", "Compatible_Controllers_Protocols": "Compatible with Honeywell, Dräger, MSA, Crowcon, Emerson detectors", "Mandatory_Accessories_SKU": "Fixed Flow Regulator (0.5 or 1.0 L/min), Calibration Tubing", "Optional_Accessories_SKU": "Carrying Case, Detector Calibration Cap", "Typical_Alarm_Setpoints": "Span verification gas concentration matches detector range", "Cross_Reference_Equivalents": "Airgas / Linde / Dräger / MSA / Honeywell Cal Gas", "Vendor_Docs_Included": "Certificate of Analysis (CoA), SDS (Safety Data Sheet), NIST Traceability", "Spare_Parts_Recommended_2Yr": "Reorder every 12 months (reactive H2S/SO2) or 24 months (CH4/CO)", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[DG SHIPPING - کالای خطرناک]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-CAL-023", "URL_Slug": "uv-ir-flame-detector-test-lamp", "Category_EN": "Calibration & Test Equipment", "Category_FA": "تجهیزات کالیبراسیون و تست", "Subcategory_EN": "Flame Detector Test Lamp", "Product_Name_EN": "Explosion-Proof UV/IR Flame Detector Test Lamp", "Product_Name_FA": "چراغ تست ضدانفجار دتکتور شعله (UV/IR / IR3)", "Brand_Example": "Honeywell / Rosemount / MSA", "Brand_Origin_Country": "USA / UK", "Model_Series": "TL105 / FS-2000", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Flame Test", "Filter_SIL_Level": "", "Detection_Principle": "Calibrated Pulsed UV & IR Radiation", "Target_Gas_or_Hazard": "Optical Flame Detector Functional Verification", "Measuring_Range_or_FOV": "Up to 8-12 m test distance", "Max_Detection_Distance_m": "8 to 12 m", "Response_Time_T90_or_Alarm": "Instant trigger", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4", "Protection_Type": "Ex d / Ex ib", "IP_Rating": "IP65", "SIL_Rating": "", "Power_Supply_VDC": "Rechargeable NiMH / Li-ion", "Output_Signal_Protocol": "Manual Trigger Switch", "Local_Display": "Battery Charge LED", "Cable_Entry": "", "Enclosure_Material": "Anodized Aluminum / Rugged Case", "Sensor_Window_or_Filter": "Quartz Lens", "Ambient_Temp_Range_C": "-20 to +55 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Handheld", "Refinery_Unit_Applications": "Field Commissioning, Routine F&G Proof Testing", "Applicable_Standards": "IEC 60079, NFPA 72", "Calibration_or_SelfTest": "Battery check before field use", "Key_Accessories": "Charger, Carrying Case, Wrist Strap", "Advantages": "Safe live testing of flame detectors without open fire", "Limitations_and_Risks": "Specific lamp model must match detector brand/IR3 band", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / On Order", "Typical_Lead_Time_Weeks": "4-8", "Warranty_Period": "1 Year", "Typical_Sensor_Lifespan": "5+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "flame-test-lamp.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "چراغ تست ضدانفجار مخصوص تست عملکرد دتکتورهای شعله UV/IR و Triple IR در سایت بدون نیاز به ایجاد شعله واقعی.", "Meta_Title_FA": "چراغ تست دتکتور شعله ضدانفجار | ابزار کالیبراسیون F&G", "Meta_Description_FA": "بررسی و خرید لامپ تست دتکتور شعله با تاییدیه ATEX جهت تست‌های دوره‌ای (Proof Test) در پالایشگاه.", "SEO_Keywords": "flame detector test lamp, UV IR test lamp, چراغ تست دتکتور شعله", "Parent_Master_SKU": "FG-CAL-023", "Variant_Ordering_Options": "Type: UV/IR / Triple IR (IR3) / Multi-Spectrum H2", "Compatible_Controllers_Protocols": "Brand-matched to FS24X, 975MR/UR, or FL500 flame detectors", "Mandatory_Accessories_SKU": "Charger, Carrying Case", "Optional_Accessories_SKU": "Spare Battery Pack, Telescopic Extension Pole", "Typical_Alarm_Setpoints": "Triggers detector Fire Alarm within 8-12m distance", "Cross_Reference_Equivalents": "Honeywell TL105 | Rosemount FS-2000 | MSA TL105", "Vendor_Docs_Included": "ATEX/IECEx Cert, User Manual, Charging Guide", "Spare_Parts_Recommended_2Yr": "1x Spare Rechargeable Battery Pack", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-INF-024", "URL_Slug": "ex-d-ex-e-junction-box-ss316l", "Category_EN": "Infrastructure & Accessories", "Category_FA": "زیرساخت و تجهیزات جانبی ضدانفجار", "Subcategory_EN": "Ex d / Ex e Junction Box", "Product_Name_EN": "Explosion-Proof Junction Box (SS 316L / Copper-Free Al)", "Product_Name_FA": "جانکشن‌باکس (جعبه تقسیم) ضدانفجار Ex d / Ex e", "Brand_Example": "Eaton Crouse-Hinds / Cortem / Pepperl+Fuchs", "Brand_Origin_Country": "Germany / Italy / USA", "Model_Series": "GHG 74 / EJB / GUB", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Infrastructure", "Filter_SIL_Level": "", "Detection_Principle": "Hazardous Area Enclosure", "Target_Gas_or_Hazard": "Signal Marshalling & Power Distribution", "Measuring_Range_or_FOV": "Custom Terminal Blocks (6 to 60+)", "Max_Detection_Distance_m": "Field Local", "Response_Time_T90_or_Alarm": "", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T4/T6", "Protection_Type": "Ex d / Ex e", "IP_Rating": "IP66/67", "SIL_Rating": "", "Power_Supply_VDC": "Up to 690V / 24VDC Signals", "Output_Signal_Protocol": "Terminal Blocks (Weidmuller/Phoenix)", "Local_Display": "", "Cable_Entry": "Custom M20 / M25 / NPT Entries", "Enclosure_Material": "SS 316L / Copper-Free Aluminum", "Sensor_Window_or_Filter": "Silicone O-Ring Gasket", "Ambient_Temp_Range_C": "-40 to +60 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "Wall / Stanchion Mount", "Refinery_Unit_Applications": "All Process Units, F&G Field Loops", "Applicable_Standards": "IEC 60079-0 / -1 / -7, IPS", "Calibration_or_SelfTest": "Visual gasket & torque check", "Key_Accessories": "Breather Drain Valve, Earth Stud, Brass Plugs, Nameplate", "Advantages": "Modular terminals; high corrosion resistance", "Limitations_and_Risks": "Proper gland/plug selection needed to keep IP66", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / Assembled to Order", "Typical_Lead_Time_Weeks": "2-5", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "20+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "ex-junction-box-ss316l.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "جعبه تقسیم ضدانفجار استیل 316L یا آلومینیوم بدون مس برای توزیع تغذیه و جمع‌آوری سیگنال‌های F&G در سایت.", "Meta_Title_FA": "جانکشن باکس ضدانفجار Ex d و Ex e | تجهیزات پالایشگاهی", "Meta_Description_FA": "سفارش و خرید جعبه تقسیم ضدانفجار با ترمینال‌های استاندارد، بدنه استیل 316L و درجه حفاظت IP66/67.", "SEO_Keywords": "explosion proof junction box, Ex e junction box, جانکشن باکس ضدانفجار", "Parent_Master_SKU": "FG-INF-024", "Variant_Ordering_Options": "Material: SS316L / Cu-Free Al | Entries: 4 to 20x M20/M25 | Terminals: 12 to 60x 2.5mm2", "Compatible_Controllers_Protocols": "Passive Field Marshalling (4-20mA, HART, Digital, Power)", "Mandatory_Accessories_SKU": "FG-INF-025 (Ex d/Ex e Cable Glands), Certified Blind Plugs, Earth Stud", "Optional_Accessories_SKU": "Breather Drain Valve, Internal Hinge, Mounting Plate", "Typical_Alarm_Setpoints": "N/A (Passive Enclosure)", "Cross_Reference_Equivalents": "Cortem EJB/SA | Pepperl+Fuchs GL/GR | R.Stahl 8146 | Weidmuller Klippon TBX", "Vendor_Docs_Included": "ATEX/IECEx Cert, GA Drawing, Terminal Layout, IP66/67 Test Report", "Spare_Parts_Recommended_2Yr": "2x Spare Blind Plugs, 1x Silicone O-Ring Gasket", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-INF-025", "URL_Slug": "ex-d-armored-cable-gland-m20", "Category_EN": "Infrastructure & Accessories", "Category_FA": "زیرساخت و تجهیزات جانبی ضدانفجار", "Subcategory_EN": "Ex d Armored Cable Gland", "Product_Name_EN": "Explosion-Proof Double-Compression Armored Cable Gland", "Product_Name_FA": "کابل‌گلند ضدانفجار آرمورد (دبل‌کمپرشن) برنجی / استیل", "Brand_Example": "Hawke / CMP / Peppers", "Brand_Origin_Country": "UK", "Model_Series": "501/453/UNIV / A2F / E1FW", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Infrastructure", "Filter_SIL_Level": "", "Detection_Principle": "Flameproof Barrier / Double Compression Seal", "Target_Gas_or_Hazard": "Armored Cable Entry (SWA / STA)", "Measuring_Range_or_FOV": "M20x1.5, M25, 3/4\" NPT", "Max_Detection_Distance_m": "", "Response_Time_T90_or_Alarm": "", "Area_Classification_ATEX_IECEx": "Zone 1 / IIC / T6", "Protection_Type": "Ex d / Ex e", "IP_Rating": "IP66/68", "SIL_Rating": "", "Power_Supply_VDC": "", "Output_Signal_Protocol": "Mechanical Cable Seal & Earth Continuity", "Local_Display": "", "Cable_Entry": "M20 / 3/4\" NPT", "Enclosure_Material": "Nickel-Plated Brass / SS 316L", "Sensor_Window_or_Filter": "Neoprene / Silicone Seal", "Ambient_Temp_Range_C": "-60 to +100 C", "Operating_Humidity_RH": "100% RH", "Mounting_Type": "Threaded Entry", "Refinery_Unit_Applications": "All Ex d Field Detectors, MCPs, Sounders, JBs", "Applicable_Standards": "IEC 60079-1, BS 6121", "Calibration_or_SelfTest": "Torque inspection during commissioning", "Key_Accessories": "Earth Tag, Locknut, Shroud, Serrated Washer", "Advantages": "Prevents flame propagation and water ingress", "Limitations_and_Risks": "Exact cable OD & armor type must be verified", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "1-2", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "20+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "ex-cable-gland.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "کابل‌گلند ضدانفجار آرمورد برندهای Hawke و CMP مناسب ورودی کابل‌های مسلح دتکتورها و جانکشن‌باکس‌ها.", "Meta_Title_FA": "کابل گلند ضدانفجار آرمورد Hawke و CMP | سایز M20 و NPT", "Meta_Description_FA": "خرید کابل گلند ضدانفجار دبل‌کمپرشن برنجی با آبکاری نیکل و استیل 316L با تاییدیه ATEX و IECEx.", "SEO_Keywords": "explosion proof cable gland, Hawke 501/453, CMP gland, کابل گلند ضدانفجار", "Parent_Master_SKU": "FG-INF-025", "Variant_Ordering_Options": "Thread: M20x1.5 / M25 / 3/4\" NPT | Material: Nickel-Brass / SS316L | Cable: SWA / STA Armored", "Compatible_Controllers_Protocols": "All Ex d / Ex e Enclosures & Field Detectors", "Mandatory_Accessories_SKU": "Locknut, Earth Tag, Serrated Washer, Shroud", "Optional_Accessories_SKU": "Thread Reducer / Adaptor (M20 to NPT)", "Typical_Alarm_Setpoints": "N/A (Mechanical Component)", "Cross_Reference_Equivalents": "Hawke 501/453/UNIV | CMP E1FW/A2F | Peppers CR | Cooper Capri", "Vendor_Docs_Included": "ATEX/IECEx Cert, Installation Torque Guide", "Spare_Parts_Recommended_2Yr": "5-10% Spare Glands per size on project", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-INF-026", "URL_Slug": "pepperl-fuchs-kfd2-is-barrier", "Category_EN": "Infrastructure & Accessories", "Category_FA": "زیرساخت و تجهیزات جانبی ضدانفجار", "Subcategory_EN": "IS Barrier (Galvanic Isolator)", "Product_Name_EN": "Intrinsically Safe Galvanic Isolator Barrier (SIL 2/3)", "Product_Name_FA": "بریر ایزولاسیون گالوانیک (IS Barrier) با تاییدیه SIL", "Brand_Example": "Pepperl+Fuchs / MTL / Stahl", "Brand_Origin_Country": "Germany / UK", "Model_Series": "K-System (KFD2-STC5-Ex1)", "Filter_Zone": "Safe Area", "Filter_Gas_or_Hazard_Type": "Infrastructure", "Filter_SIL_Level": "SIL 2/3", "Detection_Principle": "Galvanic Isolation & Energy Limiting", "Target_Gas_or_Hazard": "Analog 4-20mA / Digital / HART Ex ia Loops", "Measuring_Range_or_FOV": "1 or 2 Channels", "Max_Detection_Distance_m": "Control Room Rack", "Response_Time_T90_or_Alarm": "Fast Transfer", "Area_Classification_ATEX_IECEx": "Associated Apparatus [Ex ia] IIC", "Protection_Type": "Ex ia (Field) / Safe Area (Mount)", "IP_Rating": "IP20 (DIN Rail)", "SIL_Rating": "SIL 2 / SIL 3", "Power_Supply_VDC": "24 VDC", "Output_Signal_Protocol": "4-20 mA + HART Pass-Through", "Local_Display": "Power / Fault LEDs", "Cable_Entry": "DIN Rail Terminal Blocks", "Enclosure_Material": "Polycarbonate Housing", "Sensor_Window_or_Filter": "", "Ambient_Temp_Range_C": "-20 to +60 C", "Operating_Humidity_RH": "up to 95% RH", "Mounting_Type": "35mm DIN Rail (Marshalling Cabinet)", "Refinery_Unit_Applications": "Control Room Marshalling Cabinets for Ex ia Sensors", "Applicable_Standards": "IEC 60079-11, IEC 61508", "Calibration_or_SelfTest": "Diagnostic fault relay monitoring", "Key_Accessories": "Power Rail, End Stops", "Advantages": "Eliminates need for high-integrity earth vs Zener barriers", "Limitations_and_Risks": "Higher cost than simple Zener diodes", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock", "Typical_Lead_Time_Weeks": "1-3", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "10+ Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "is-barrier-kfd2.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "ATEX, IECEx, SIL 2/3", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "بریر ایزولاسیون گالوانیک برند Pepperl+Fuchs جهت حفاظت ذاتاً ایمن (Ex ia) از لوپ‌های آنالوگ و دیجیتال F&G.", "Meta_Title_FA": "بریر ضدانفجار Pepperl+Fuchs مدل KFD2 | خرید IS Barrier", "Meta_Description_FA": "مشخصات فنی و استعلام قیمت بریر ایزولاسیون گالوانیک با پشتیبانی HART و تاییدیه SIL 2/3.", "SEO_Keywords": "IS barrier, galvanic isolator, Pepperl+Fuchs KFD2, بریر ضدانفجار", "Parent_Master_SKU": "FG-INF-026", "Variant_Ordering_Options": "Channels: 1-CH / 2-CH | Type: AI (4-20mA+HART) / DI (Namur) / DO (Solenoid)", "Compatible_Controllers_Protocols": "Honeywell Safety Manager, Yokogawa ProSafe-RS, Triconex, Siemens S7-F", "Mandatory_Accessories_SKU": "35mm DIN Rail, Power Bus / Redundant 24VDC PSU", "Optional_Accessories_SKU": "Power Feed Module, Diagnostic Fault Relay Module", "Typical_Alarm_Setpoints": "Line Fault Detection (Open/Short Circuit)", "Cross_Reference_Equivalents": "MTL 5541 / 4541 | R.Stahl 9160 | Phoenix Contact MINI MCR Ex", "Vendor_Docs_Included": "ATEX/IECEx Cert, SIL 2/3 Cert (TÜV), Wiring Diagram", "Spare_Parts_Recommended_2Yr": "2x Spare Barriers per type (10% spare)", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-INF-027", "URL_Slug": "fire-resistant-instrumentation-cable-iec60331", "Category_EN": "Infrastructure & Accessories", "Category_FA": "زیرساخت و تجهیزات جانبی ضدانفجار", "Subcategory_EN": "Fire-Resistant Cable", "Product_Name_EN": "Fire-Resistant F&G Instrumentation Cable (IEC 60331)", "Product_Name_FA": "کابل ابزار دقیق نسوز / مقاوم در برابر حریق F&G", "Brand_Example": "Nexans / Prysmian / Top Cable", "Brand_Origin_Country": "France / Italy / Spain", "Model_Series": "FR-LSZH Armored (1P/2P x 1.5mm2)", "Filter_Zone": "Zone 1", "Filter_Gas_or_Hazard_Type": "Infrastructure", "Filter_SIL_Level": "", "Detection_Principle": "Mica Tape + LSZH Sheath + SWA Armor", "Target_Gas_or_Hazard": "F&G Signal, Power & Notification Loops", "Measuring_Range_or_FOV": "1.5 / 2.5 mm2 (Pair / Core)", "Max_Detection_Distance_m": "Up to 1000m reels", "Response_Time_T90_or_Alarm": "", "Area_Classification_ATEX_IECEx": "Zone 1 / Safe Area", "Protection_Type": "Fire-Resistant (FE180)", "IP_Rating": "Direct Burial / Tray", "SIL_Rating": "", "Power_Supply_VDC": "300/500V or 0.6/1kV", "Output_Signal_Protocol": "Shielded Twisted Pair (SWA)", "Local_Display": "", "Cable_Entry": "Armored Gland Compatible", "Enclosure_Material": "Copper Conductor + Mica + LSZH (Red/Orange)", "Sensor_Window_or_Filter": "", "Ambient_Temp_Range_C": "-40 to +90 C (Operating)", "Operating_Humidity_RH": "100% RH", "Mounting_Type": "Cable Tray / Conduit / Trench", "Refinery_Unit_Applications": "All Refinery F&G Field Loops & Evacuation Sounders", "Applicable_Standards": "IEC 60331, IEC 60332-3, IEC 60754", "Calibration_or_SelfTest": "Insulation resistance (Megger) test", "Key_Accessories": "Cable Tags, Heat Shrink Sleeves", "Advantages": "Maintains circuit integrity during fire (up to 180 min)", "Limitations_and_Risks": "Requires proper fire-rated glands & clips", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "In Stock / By Reel", "Typical_Lead_Time_Weeks": "1-4", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "25+ Years", "Price_Type": "Per Meter / Inquiry", "Price_Currency": "EUR / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "fire-resistant-cable.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "IEC 60331 Test Report", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "کابل ابزار دقیق نسوز و کم‌دود بدون هالوژن (LSZH) مقاوم در برابر شعله جهت حفظ عملکرد سیستم F&G هنگام حریق.", "Meta_Title_FA": "کابل نسوز ابزار دقیق F&G مطابق IEC 60331 | خرید عمده", "Meta_Description_FA": "مشخصات و قیمت کابل مقاوم در برابر حریق (FE180) آرمورد با روکش LSZH ویژه پروژه‌های نفت و گاز.", "SEO_Keywords": "fire resistant cable, IEC 60331, LSZH instrumentation cable, کابل نسوز ابزار دقیق", "Parent_Master_SKU": "FG-INF-027", "Variant_Ordering_Options": "Cores/Pairs: 1P / 2P / 4P / 12P | Cross-Section: 1.5 / 2.5 mm2 | Armor: SWA | Jacket: Red/Orange LSZH", "Compatible_Controllers_Protocols": "All Field F&G Analog/Digital/Notification Loops", "Mandatory_Accessories_SKU": "FG-INF-025 (Armored Glands), Fire-Rated Cable Ties/Clips", "Optional_Accessories_SKU": "Heat Shrink End Caps, Stainless Cable Tags", "Typical_Alarm_Setpoints": "Maintains integrity at 750°C+ for 180 min (IEC 60331)", "Cross_Reference_Equivalents": "Nexans / Prysmian / Top Cable / Helukabel / Belden FR", "Vendor_Docs_Included": "IEC 60331 Fire Test Report, IEC 60332-3, RoHS, Drum Test Sheet", "Spare_Parts_Recommended_2Yr": "5-10% Spare Drum Length", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}, {"SKU_Code": "FG-SYS-028", "URL_Slug": "sil3-safety-plc-fg-control-system", "Category_EN": "F&G Control & Safety Systems", "Category_FA": "سیستم کنترل و PLC ایمنی F&G", "Subcategory_EN": "Safety PLC / Controller", "Product_Name_EN": "SIL 3 Rated Fire & Gas Safety PLC System", "Product_Name_FA": "سیستم کنترلر ایمنی F&G با تاییدیه SIL 3", "Brand_Example": "Honeywell / Triconex / Yokogawa", "Brand_Origin_Country": "USA / Japan", "Model_Series": "Safety Manager / Tricon CX / ProSafe-RS", "Filter_Zone": "Safe Area", "Filter_Gas_or_Hazard_Type": "Control System", "Filter_SIL_Level": "SIL 3", "Detection_Principle": "Fault-Tolerant TMR / Redundant Logic Solver", "Target_Gas_or_Hazard": "Centralized F&G Voting, C&E, Deluge/ESD Interlock", "Measuring_Range_or_FOV": "Scalable I/O (4-20mA / DI / DO / HART)", "Max_Detection_Distance_m": "Control Room Rack", "Response_Time_T90_or_Alarm": "Scan Time < 50-100 ms", "Area_Classification_ATEX_IECEx": "Safe Area (Control Room / Rack Room)", "Protection_Type": "N/A (IS Barriers for field)", "IP_Rating": "IP20 / IP42", "SIL_Rating": "SIL 3", "Power_Supply_VDC": "24 VDC Redundant", "Output_Signal_Protocol": "Ethernet / Modbus TCP / OPC UA / Hardwired", "Local_Display": "HMI / Operator Workstation + LEDs", "Cable_Entry": "Bottom/Top Cable Entry", "Enclosure_Material": "Industrial Steel Cabinet", "Sensor_Window_or_Filter": "", "Ambient_Temp_Range_C": "0 to +60 C", "Operating_Humidity_RH": "5-95% RH", "Mounting_Type": "19-inch Rack / Floor Cabinet", "Refinery_Unit_Applications": "Central Control Room (CCR), Field Auxiliary Room (FAR)", "Applicable_Standards": "IEC 61508, IEC 61511, NFPA 72, ISA-TR84", "Calibration_or_SelfTest": "Proof test per SIF PFDavg calculation", "Key_Accessories": "IS Barriers, Redundant PSUs, Surge Arresters, HMI", "Advantages": "Ultra-high reliability (2oo3 voting); ESD/DCS integration", "Limitations_and_Risks": "High engineering & commissioning cost", "Vendor_Order_Code": "[نیاز به بررسی در دیتاشیت سازنده]", "Availability_Status": "Project-Based / On Order", "Typical_Lead_Time_Weeks": "12-24", "Warranty_Period": "2 Years", "Typical_Sensor_Lifespan": "15-20 Years", "Price_Type": "Inquiry (استعلامی)", "Price_Currency": "EUR / USD / IRR", "Recommended_Replacement_SKU": "", "Image_Filename_Placeholder": "safety-plc-fg-system.jpg", "Datasheet_PDF_Link": "[لینک دیتاشیت سازنده]", "Certificate_Docs": "SIL 3 (TÜV), IEC 61508", "Product_Video_Link": "[لینک ویدئو]", "Website_Short_Desc_FA": "سیستم کنترلر ایمنی (Safety PLC) با سطح SIL 3 برای مدیریت ماتریس C&E، رأی‌گیری 2oo3 و فرمان به ESD و سیستم اطفا.", "Meta_Title_FA": "سیستم کنترل F&G و Safety PLC با تاییدیه SIL 3", "Meta_Description_FA": "طراحی، تامین و راه‌اندازی کنترلر ایمنی F&G برندهای هانیول، ترایکونکس و یوکوگاوا ویژه پالایشگاه گازی.", "SEO_Keywords": "safety PLC, F&G control system, SIL 3 logic solver, Triconex, ProSafe-RS, سیستم کنترل F&G", "Parent_Master_SKU": "FG-SYS-028", "Variant_Ordering_Options": "Architecture: 1oo2D / TMR (2oo3) | I/O Count: 64 to 2000+ | Redundancy: CPU / PSU / Comm", "Compatible_Controllers_Protocols": "DCS Integration via Modbus TCP / OPC UA / Hardwired ESD Interlocks", "Mandatory_Accessories_SKU": "Marshalling Cabinets, FG-INF-026 (IS Barriers), Redundant 24VDC PSUs, Operator HMI", "Optional_Accessories_SKU": "SOE Server, Engineering Workstation, Surge Arresters", "Typical_Alarm_Setpoints": "Executes full Cause & Effect (C&E) Matrix & 2oo3 Voting Logic", "Cross_Reference_Equivalents": "Honeywell Safety Manager SC | Schneider Triconex CX | Yokogawa ProSafe-RS | Siemens S7-400FH", "Vendor_Docs_Included": "SIL 3 Cert (TÜV), System Architecture, C&E Matrix, FAT/SAT Procedures, IOM Manual", "Spare_Parts_Recommended_2Yr": "1x Spare CPU Module, 1x Spare PSU, 10% Spare I/O Cards", "Scraped_Min_Price_USD": "[AUTO-SCRAPE]", "Scraped_Source_URL": "[AUTO-SCRAPE]", "Estimated_Shipping_Cost_USD": "[AUTO-CALC / WEIGHT-BASED]", "Estimated_Insurance_Pct": 1.5, "Estimated_Customs_Clearance_Pct": 10.0, "FX_Risk_Buffer_Pct": 4.0, "Estimated_Landed_Cost_USD": "[FORMULA: (MinPrice + Ship + Ins) * (1 + Customs% + FX_Risk%)]", "Markup_Percentage": 50.0, "Calculated_Final_Price_USD": "[FORMULA: Landed_Cost * 1.50]", "Price_Status": "Inquiry (استعلامی) / Ready for Auto-Pricing", "Price_Outlier_Flag": "OK", "Price_Last_Updated": "2026-12-20"}];
+    const IMAGE_MAP = {
+  "FG-GD-CAT-001": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRejY8L9c01aNKZII-6yeGGPuE0ZMROVd9zlAkAuCGVGc9jqd55nicfKXJV&s=10",
+  "FG-GD-IRP-002": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi3tA9Wcy_9JVF5dLN78rZ7lwgupXGRvJME4rWWn0Xj1xJ3u-RXPoXVI6y&s=10",
+  "FG-GD-OPIR-003": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPOWrM70Qcn4LZM2MiqffyHoTAaisytiYycvxVUuRc-sKojzFypooRlHgZ&s=10",
+  "FG-GD-OPUV-004": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf5Kl0iE36lQuQzYHWL2CePr1prjc089SmkG5xTzH6aSB86n2C5LHosYc&s=10",
+  "FG-GD-TOX-005": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMLx7H6jRuu-DwBo0i2DnrMRAucQv2O_DN07XAqIkiaFxQmWaqGSOjypc&s=10",
+  "FG-GD-TOX-006": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTcA31WE8NMdzlErX7F-_FE5iviLy30gKAupfFFxwSc6HVUwPk1EIt-sU&s=10",
+  "FG-GD-TOX-007": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-_yUOyaNeQuDR8keWR6Y7ELv3v6MMFP-NOEGzqKC4u7eZgap1xWkNnO4&s=10",
+  "FG-GD-O2-008": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuT9y69wgf_BfeE7AIPYT4zf2E2VsBTHLd0GeHZmAck3ooCluw6otHISJy&s=10",
+  "FG-GD-PRT-009": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSr2Pkx_omI9AkPJkWjtmJyqk51vZLIZCAwSWQOcqmGCeKYikR1CBJpEbNX&s=10",
+  "FG-FD-IR3-010": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMdno1Kb8yRrO5Q0O0HO_sZyx_e054KX3xkAvRiU28DbEmhksWcNpc7BIV&s=10",
+  "FG-FD-UVIR-011": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMdno1Kb8yRrO5Q0O0HO_sZyx_e054KX3xkAvRiU28DbEmhksWcNpc7BIV&s=10",
+  "FG-FD-UV-012": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMdno1Kb8yRrO5Q0O0HO_sZyx_e054KX3xkAvRiU28DbEmhksWcNpc7BIV&s=10",
+  "FG-FD-MSIR-013": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCXOOzZqAU17JDakYizqebx5oq7ibqblJN_BPFtbQbihWVWvr8QV_O5Mnw&s=10",
+  "FG-AGLD-014": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_j8UwguPrk01b7UpyEpfchkrc33K9Z5Rffg6D6POnhqzRhATVHCwT3n0&s=10",
+  "FG-SMK-015": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjjmxHsOlp6kJs2gup7-LuGQROk6pi77r-bE5jbdncDjz6WBLuBQtczgw&s=10",
+  "FG-ASD-016": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfGA8BqWLirXkOkKUCaY4wVOlifI49E63MmkChkkkg4KOhrouFAQEdx12m&s=10",
+  "FG-HT-017": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4_H4vqpjpj72i9FsUjwjbs4PGrIze0M3RMldRnMvnm_KYJq2AqbYyPLc&s=10",
+  "FG-LHD-018": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_g43x2x6KUA87jPfMYu-G5kEsSZQgyKclXuUOPcfbn5V2l16oBIjngaF4&s=10",
+  "FG-MCP-019": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4sA6-evvhcqxizb7i4QH_SQSRfNGIyCu3UwgLTp-PCKmUeMky129XyHc&s=10",
+  "FG-SND-020": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-O-BtyJ4VKyy9BheG7VQMDaoDKjfwM5Q4EOP6DBnl6PxX5cSWqDB7dI8&s=10",
+  "FG-BCN-021": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYtesRixQsfgkljv1NMOIX-kGGw-wgt9xk6edflyyQeb51fjaV9-iGXQHD&s=10",
+  "FG-CAL-022": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzDjqFsP496ONyDbEFYVGmjnlGEEQbgI6qzXFPdJflFzXUteudV5hBNnKn&s=10",
+  "FG-CAL-023": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv21ySQfCAitChYeDhwCwU9SnmYX4MjcrkXMiSp4BpSJChxiMD8tERsgU&s=10",
+  "FG-INF-024": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTin-aTHYKc4v7C8BMCo06iwdiJU9qytAV9dm1ujDoBwHunsPMvVy3xALrY&s=10",
+  "FG-INF-025": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS75_AkBrL4KSC-lTGc45GBMuvj6QvwgCE-fJM6PI3TSgfsVYqyx95jkpre&s=10",
+  "FG-INF-026": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0SOQ8KubGX3yfyTPlhMPkLZRkgpbxsA9Dcvla5LV4oI8WWAJ7-QNviGQK&s=10",
+  "FG-INF-027": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUgPJvgbDrpy0dI78DuKjmLcStkrpHDf0bf9sW27cgBmGyspLzhXjBLlvL&s=10",
+  "FG-SYS-028": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYJlPCuENOYijpb15Did9hvtCtWQc3e7m4a7NCYKLt0jAEWsJKAXOosd08&s=10"
+};
+    let rfqCart = [];
+    let compareList = [];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function uniqueSorted(key) {
+      return [...new Set(PRODUCTS.map(p => (p[key] || '').trim()).filter(Boolean))].sort();
+    }
+
+    function populateSelect(id, values) {
+      const sel = document.getElementById(id);
+      values.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = v;
+        sel.appendChild(opt);
+      });
+    }
+
+    function getProductImageHtml(p, isModal = false) {
+      const url = IMAGE_MAP[p.SKU_Code];
+      if (url) {
+        if (isModal) {
+          return `<div class="modal-img-wrap"><img src="${url}" referrerpolicy="no-referrer" alt="${p.Product_Name_EN}" onerror="this.parentElement.style.display='none';" /></div>`;
+        }
+        return `<div class="card-img-wrap"><img src="${url}" referrerpolicy="no-referrer" alt="${p.Product_Name_EN}" loading="lazy" onerror="this.parentElement.outerHTML='<div class=\'card-img-placeholder\'><span class=\'sku\'>${p.SKU_Code}</span><span style=\'margin-top:6px;\'>${p.Brand_Example}</span></div>';" /></div>`;
+      }
+      if (isModal) return '';
+      return `<div class="card-img-placeholder"><span class="sku">${p.SKU_Code}</span><span style="margin-top:6px;color:#cbd5e1;font-weight:600;">${p.Brand_Example}</span><span style="font-size:11px;margin-top:2px;">${p.Category_FA}</span></div>`;
+    }
+    function isNumericPrice(val) {
+      return val && !String(val).startsWith('[') && !isNaN(parseFloat(val));
+    }
+
+    function formatPrice(p) {
+      if (isNumericPrice(p.Calculated_Final_Price_USD)) {
+        return `$${Number(p.Calculated_Final_Price_USD).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      }
+      return null;
+    }
+
+    function renderGrid() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('catFilter').value;
+      const zone = document.getElementById('zoneFilter').value;
+      const haz = document.getElementById('hazardFilter').value;
+      const sil = document.getElementById('silFilter').value;
+
+      const filtered = PRODUCTS.filter(p => {
+        const hay = [
+          p.SKU_Code, p.Product_Name_FA, p.Product_Name_EN,
+          p.Brand_Example, p.Model_Series, p.Target_Gas_or_Hazard, p.SEO_Keywords
+        ].join(' ').toLowerCase();
+        if (q && !hay.includes(q)) return false;
+        if (cat && p.Category_FA !== cat) return false;
+        if (zone && p.Filter_Zone !== zone) return false;
+        if (haz && p.Filter_Gas_or_Hazard_Type !== haz) return false;
+        if (sil && p.Filter_SIL_Level !== sil) return false;
+        return true;
+      });
+
+      document.getElementById('statTotal').textContent = PRODUCTS.length;
+      document.getElementById('statPriced').textContent = PRODUCTS.filter(p => isNumericPrice(p.Calculated_Final_Price_USD)).length;
+      document.getElementById('statFiltered').textContent = filtered.length;
+
+      const grid = document.getElementById('productGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">هیچ تجهیزی با این فیلترها پیدا نشد.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const priceStr = formatPrice(p);
+        const inCompare = compareList.includes(p.SKU_Code);
+        return `
+          <article class="card">
+            <div>
+              ${getProductImageHtml(p, false)}
+              <div class="card-top">
+                <span class="sku">${p.SKU_Code}</span>
+                <button class="btn" style="padding:3px 8px;font-size:11px;" onclick="toggleCompare('${p.SKU_Code}')">
+                  ${inCompare ? 'حذف از مقایسه ✓' : '+ مقایسه'}
+                </button>
+              </div>
+              <h3 style="direction:ltr;text-align:left;font-size:14.5px;color:#f8fafc;">${p.Product_Name_EN}</h3>
+              <div class="fa-title" style="font-size:13px;color:#cbd5e1;margin-bottom:6px;">${p.Product_Name_FA}</div>
+              <div class="brand-row"><strong>${p.Brand_Example}</strong> — ${p.Model_Series}</div>
+              <div class="tags">
+                ${p.Filter_Zone ? `<span class="tag tag-zone">${p.Filter_Zone}</span>` : ''}
+                ${p.Filter_SIL_Level && p.Filter_SIL_Level !== 'N/A' ? `<span class="tag tag-sil">${p.Filter_SIL_Level}</span>` : ''}
+                ${p.IP_Rating ? `<span class="tag">${p.IP_Rating}</span>` : ''}
+                ${p.Filter_Gas_or_Hazard_Type ? `<span class="tag">${p.Filter_Gas_or_Hazard_Type}</span>` : ''}
+              </div>
+              <p class="desc">${p.Website_Short_Desc_FA || ''}</p>
+            </div>
+            <div>
+              <div class="price-box">
+                <span class="p-label">قیمت نهایی</span>
+                ${priceStr ? `<span class="p-val">${priceStr}</span>` : `<span class="p-inquiry">استعلامی (RFQ)</span>`}
+              </div>
+              <div class="card-actions">
+                <button class="btn" onclick="openSpec('${p.SKU_Code}')">دیتاشیت ISA-20</button>
+                <button class="btn btn-primary" onclick="addToRfq('${p.SKU_Code}')">+ سبد استعلام</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openSpec(sku) {
+      const p = PRODUCTS.find(x => x.SKU_Code === sku);
+      if (!p) return;
+      document.getElementById('mSku').textContent = p.SKU_Code;
+      document.getElementById('mTitle').textContent = p.Product_Name_EN;
+      document.getElementById('mTitle').style.direction = 'ltr';
+      document.getElementById('mTitle').style.textAlign = 'left';
+      document.getElementById('mSubtitle').textContent = `${p.Product_Name_FA} — ${p.Brand_Example} | ${p.Model_Series}`;
+
+      const rows = [
+        ['اصل عملکرد (Detection Principle)', p.Detection_Principle],
+        ['گاز / خطر هدف', p.Target_Gas_or_Hazard],
+        ['رنج اندازه‌گیری / FOV', p.Measuring_Range_or_FOV],
+        ['حداکثر برد تشخیص', p.Max_Detection_Distance_m],
+        ['زمان پاسخ (T90 / Alarm)', p.Response_Time_T90_or_Alarm],
+        ['منطقه خطر (ATEX / IECEx)', p.Area_Classification_ATEX_IECEx],
+        ['نوع حفاظت و IP', `${p.Protection_Type} | ${p.IP_Rating}`],
+        ['سطح ایمنی (SIL)', p.SIL_Rating],
+        ['تغذیه و سیگنال خروجی', `${p.Power_Supply_VDC} | ${p.Output_Signal_Protocol}`],
+        ['جنس بدنه و فیلتر/پنجره', `${p.Enclosure_Material} | ${p.Sensor_Window_or_Filter}`],
+        ['دمای کاری و رطوبت', `${p.Ambient_Temp_Range_C} | ${p.Operating_Humidity_RH}`],
+        ['گزینه‌های سفارش (Variants)', p.Variant_Ordering_Options],
+        ['اکسسوری‌های اجباری', p.Mandatory_Accessories_SKU],
+        ['معادل‌های فنی (Cross-Reference)', p.Cross_Reference_Equivalents],
+        ['مدارک مهندسی همراه', p.Vendor_Docs_Included],
+        ['قطعات یدکی پیشنهادی ۲ ساله', p.Spare_Parts_Recommended_2Yr],
+        ['قیمت خام مرجع (USD)', p.Scraped_Min_Price_USD],
+        ['هزینه تمام‌شده (Landed Cost)', p.Estimated_Landed_Cost_USD],
+        ['قیمت نهایی سایت', p.Calculated_Final_Price_USD]
+      ];
+
+      document.getElementById('mBody').innerHTML = `
+        ${getProductImageHtml(p, true)}
+        <table class="spec-table">
+          <tbody>
+            ${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v || '—'}</td></tr>`).join('')}
+          </tbody>
+        </table>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button class="btn btn-primary" onclick="addToRfq('${p.SKU_Code}');closeModal('specModal');">+ افزودن به سبد استعلام</button>
+        </div>
+      `;
+      openModal('specModal');
+    }
+
+    function toggleCompare(sku) {
+      if (compareList.includes(sku)) {
+        compareList = compareList.filter(s => s !== sku);
+      } else {
+        if (compareList.length >= 4) {
+          showToast('حداکثر ۴ تجهیز را هم‌زمان می‌توانید مقایسه کنید.');
+          return;
+        }
+        compareList.push(sku);
+      }
+      document.getElementById('compareCount').textContent = compareList.length;
+      renderGrid();
+    }
+
+    function openCompare() {
+      const items = compareList.map(sku => PRODUCTS.find(p => p.SKU_Code === sku)).filter(Boolean);
+      const body = document.getElementById('compareBody');
+      if (!items.length) {
+        body.innerHTML = `<p style="color:var(--muted);">هنوز تجهیزی برای مقایسه انتخاب نشده است. روی دکمه «+ مقایسه» در کارت محصولات کلیک کنید.</p>`;
+      } else {
+        const fields = [
+          ['برند / مدل', p => `${p.Brand_Example} — ${p.Model_Series}`],
+          ['اصل عملکرد', p => p.Detection_Principle],
+          ['منطقه خطر / حفاظت', p => `${p.Filter_Zone} / ${p.Protection_Type}`],
+          ['سطح SIL', p => p.SIL_Rating],
+          ['زمان پاسخ', p => p.Response_Time_T90_or_Alarm],
+          ['خروجی / پروتکل', p => p.Output_Signal_Protocol],
+          ['قیمت نهایی', p => formatPrice(p) || 'استعلامی']
+        ];
+        body.innerHTML = `
+          <div style="overflow-x:auto;">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>شاخص فنی</th>
+                  ${items.map(p => `<th><span style="direction:ltr;display:inline-block;text-align:left;">${p.Product_Name_EN}</span><br><small style="color:var(--muted);font-weight:400;">${p.Product_Name_FA}</small><br><span class="sku">${p.SKU_Code}</span></th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${fields.map(([label, fn]) => `<tr><th>${label}</th>${items.map(p => `<td>${fn(p) || '—'}</td>`).join('')}</tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      openModal('compareModal');
+    }
+
+    function addToRfq(sku) {
+      if (!rfqCart.find(i => i.sku === sku)) {
+        rfqCart.push({ sku, qty: 1 });
+        showToast(`${sku} به سبد استعلام اضافه شد.`);
+      } else {
+        rfqCart.find(i => i.sku === sku).qty += 1;
+        showToast(`تعداد ${sku} در سبد استعلام افزایش یافت.`);
+      }
+      document.getElementById('rfqCount').textContent = rfqCart.reduce((a, b) => a + b.qty, 0);
+    }
+
+    function renderRfq() {
+      const body = document.getElementById('rfqBody');
+      if (!rfqCart.length) {
+        body.innerHTML = `<p style="color:var(--muted);">سبد استعلام قیمت خالی است.</p>`;
+        return;
+      }
+      body.innerHTML = `<div class="rfq-list">` + rfqCart.map((item, idx) => {
+        const p = PRODUCTS.find(x => x.SKU_Code === item.sku);
+        const unitPrice = formatPrice(p) || 'استعلامی';
+        return `
+          <div class="rfq-item">
+            <div>
+              <strong style="direction:ltr;display:block;text-align:left;">${p ? p.Product_Name_EN : item.sku}</strong>
+              <div style="font-size:12.5px;color:#cbd5e1;">${p ? p.Product_Name_FA : ''}</div>
+              <div style="font-size:12px;color:var(--muted);">${item.sku} | قیمت واحد: ${unitPrice}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input type="number" min="1" value="${item.qty}" style="width:60px;padding:4px 6px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--text);" onchange="updateQty(${idx}, this.value)" />
+              <button class="btn" style="padding:4px 8px;color:#ef4444;" onclick="removeRfq(${idx})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join('') + `</div>`;
+    }
+
+    function updateQty(idx, val) {
+      rfqCart[idx].qty = Math.max(1, parseInt(val) || 1);
+      document.getElementById('rfqCount').textContent = rfqCart.reduce((a, b) => a + b.qty, 0);
+    }
+
+    function removeRfq(idx) {
+      rfqCart.splice(idx, 1);
+      document.getElementById('rfqCount').textContent = rfqCart.reduce((a, b) => a + b.qty, 0);
+      renderRfq();
+    }
+
+    // Init
+    populateSelect('catFilter', uniqueSorted('Category_FA'));
+    populateSelect('zoneFilter', uniqueSorted('Filter_Zone'));
+    populateSelect('hazardFilter', uniqueSorted('Filter_Gas_or_Hazard_Type'));
+    populateSelect('silFilter', uniqueSorted('Filter_SIL_Level'));
+
+    ['searchInput', 'catFilter', 'zoneFilter', 'hazardFilter', 'silFilter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderGrid);
+      document.getElementById(id).addEventListener('change', renderGrid);
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      ['catFilter', 'zoneFilter', 'hazardFilter', 'silFilter'].forEach(id => document.getElementById(id).value = '');
+      renderGrid();
+    });
+
+    document.getElementById('openCompareBtn').addEventListener('click', openCompare);
+    document.getElementById('openRfqBtn').addEventListener('click', () => {
+      renderRfq();
+      openModal('rfqModal');
+    });
+
+    document.getElementById('exportRfqBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(rfqCart, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fg_rfq_request.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('submitRfqBtn').addEventListener('click', () => {
+      if (!rfqCart.length) return;
+      showToast('درخواست استعلام قیمت (RFQ) با موفقیت ثبت شد (پیش‌نمایش).');
+      closeModal('rfqModal');
+    });
+
+    renderGrid();
+  </script>
+</body>
+</html>
